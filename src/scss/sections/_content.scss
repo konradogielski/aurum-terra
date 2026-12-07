@@ -1,0 +1,71 @@
+// Tekst + zdjęcie, galeria, cytat, CTA.
+@use "../tokens" as t;
+
+.text-image__image,
+.cta__image,
+.quote__image,
+.gallery__image {
+  width: 100%;
+  height: auto;
+  border-radius: var(--wn-radius);
+}
+
+// --- Galeria -----------------------------------------------------------------
+.gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  gap: var(--wn-space-s);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &--4 {
+    @media (min-width: t.$bp-lg) {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  figure {
+    margin: 0;
+  }
+}
+
+.gallery__caption {
+  margin-top: 0.5rem;
+  font-size: var(--wn-step--1);
+  opacity: 0.8;
+}
+
+// --- Cytat -------------------------------------------------------------------
+.quote__figure {
+  margin: 0;
+}
+
+.quote__text {
+  margin: 0 0 var(--wn-space-m);
+  font-family: var(--wn-font-headline);
+  font-size: var(--wn-step-3);
+  font-weight: 300;
+  line-height: 1.25;
+  text-wrap: balance;
+
+  p {
+    margin: 0;
+  }
+
+  p + p {
+    margin-top: 0.75em;
+  }
+}
+
+.quote__author {
+  font-size: var(--wn-step--1);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+// --- CTA ---------------------------------------------------------------------
+.section--cta .section-heading {
+  margin-bottom: var(--wn-space-m);
+}

@@ -103,3 +103,26 @@ Nie odrysowuj znaku i nie składaj logo z fontu.
 
 - Na stronach bez hero header jest `sticky` na mgle. Nad hero (`body.has-hero`, filtr `wn_has_hero`) jest przezroczysty z jasnym logo, a po przewinięciu przechodzi na bazalt.
 - Poniżej 992 px menu działa jako pełnoekranowy panel: przycisk z `aria-expanded` / `aria-controls`, Esc zamyka, a reszta strony dostaje `inert`. Bez JS menu wyświetla się w przepływie strony (`@media (scripting: none)`).
+
+## Sekcje stron (Flexible Content)
+
+Strony z szablonem **„Strona z sekcji”** i strona główna składają się z sekcji ACF. Grupa pól jest w `acf-json/group_wn_sections.json`.
+Każda sekcja to osobny plik w `template-parts/sections/{layout}.php`, a pętla jest w `wn_render_sections()` (`inc/sections.php`).
+
+| Layout | Plik | Uwagi |
+|---|---|---|
+| Hero | `hero.php` | zdjęcie lub wideo z przyciskiem pauzy. Jako pierwsza sekcja ma H1, a ze zdjęciem lub wideo daje przezroczysty header |
+| Liczby / fakty | `facts.php` | pasek pod hero |
+| Tekst + zdjęcie | `text_image.php` | zdjęcie po lewej lub prawej |
+| Galeria | `gallery.php` | podpisy z biblioteki mediów |
+| Wybrane wina | `wines.php` | relacja do CPT `wino`, karty w kolorach etykiet (`components/wine-card.php`) |
+| Cytat / historia | `quote.php` | |
+| Szczepy | `varieties.php` | tekst o miejscu + lista szczepów |
+| Zwiedzanie i degustacje | `offers.php` | karty, jedna może być wyróżniona |
+| Zaproszenie (CTA) | `cta.php` | |
+| Pytania i odpowiedzi | `faq.php` | natywne `<details>` |
+| Mapa i dojazd | `map.php` | OpenStreetMap bez klucza albo statyczny obraz + link do Map Google |
+
+Każda sekcja ma te same pola wyglądu: **tło** (mgła / bazalt / kolor wina ciemny / kolor wina jasny), **parę kolorów wina** (przy tłach „wina”), **kotwicę** i opcjonalnie **sygnet w tle**.
+Jeśli strona nie zaczyna się od hero, nad sekcjami pojawia się nagłówek z tytułem strony jako H1.
+Nowy layout wymaga trzech rzeczy: layoutu w ACF, pliku `template-parts/sections/{nazwa}.php` i stylów w `src/scss/sections/`.

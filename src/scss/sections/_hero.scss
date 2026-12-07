@@ -1,0 +1,111 @@
+// =============================================================================
+// Hero. Zdjęcie widoczne w pełni – gradient tylko pod tekstem (lewy dół).
+// =============================================================================
+@use "../tokens" as t;
+
+.hero {
+  display: flex;
+  align-items: flex-end;
+  min-height: min(100svh, 62rem);
+  padding-block: calc(var(--wn-header-h) + var(--wn-space-l)) var(--wn-space-l);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  &--medium {
+    min-height: min(70svh, 44rem);
+  }
+
+  &--has-media {
+    background-color: var(--wn-basalt);
+    color: var(--wn-mist);
+
+    // Gradient pod tekstem dla kontrastu.
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(to top, rgb(28 24 38 / 0.7) 0%, rgb(28 24 38 / 0.25) 45%, rgb(28 24 38 / 0) 70%),
+        linear-gradient(to right, rgb(28 24 38 / 0.35) 0%, rgb(28 24 38 / 0) 60%);
+      pointer-events: none;
+    }
+
+    --button-bg: var(--wn-mist);
+    --button-fg: var(--wn-basalt);
+  }
+
+  &__media {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+  }
+
+  &__image,
+  &__video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__inner {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--wn-space-m);
+  }
+
+  &__content {
+    max-width: 46rem;
+  }
+
+  &__overline {
+    margin-bottom: var(--wn-space-s);
+  }
+
+  &__title {
+    margin-bottom: var(--wn-space-s);
+  }
+
+  &__text {
+    max-width: 36rem;
+    margin-bottom: var(--wn-space-m);
+  }
+
+  &__video-toggle {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    background: rgb(28 24 38 / 0.4);
+    border: 1px solid color-mix(in srgb, currentColor 50%, transparent);
+    border-radius: 50%;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  &__video-icon--play,
+  &__video-toggle[aria-pressed="true"] &__video-icon--pause {
+    display: none;
+  }
+
+  &__video-toggle[aria-pressed="true"] &__video-icon--play {
+    display: inline-block;
+  }
+
+  .sygnet-bg {
+    width: clamp(20rem, 70vw, 56rem);
+    bottom: -25%;
+  }
+}
+
+// Hero bez zdjęcia: header jest wtedy w przepływie, więc bez dodatkowego odstępu na niego.
+.hero:not(.hero--has-media) {
+  min-height: auto;
+  padding-top: var(--wn-space-section);
+}

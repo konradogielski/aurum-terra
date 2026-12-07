@@ -1,0 +1,44 @@
+// Pasek faktów (pod hero) – w Stitch „pasek terroir”.
+@use "../tokens" as t;
+
+.section--facts {
+  padding-block: var(--wn-space-m);
+  border-bottom: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+
+  .facts__title:not(.screen-reader-text) {
+    margin-bottom: var(--wn-space-m);
+    font-size: var(--wn-step-2);
+  }
+}
+
+.facts__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--wn-space-m) var(--wn-space-s);
+  margin: 0;
+
+  @media (min-width: t.$bp-lg) {
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  }
+}
+
+.facts__item {
+  padding-left: var(--wn-space-s);
+  border-left: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+}
+
+.facts__label {
+  margin-bottom: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.facts__value {
+  margin: 0;
+  font-family: var(--wn-font-headline);
+  font-size: var(--wn-step-1);
+  line-height: 1.25;
+}

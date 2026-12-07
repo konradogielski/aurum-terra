@@ -1,0 +1,3362 @@
+{
+    "key": "group_wn_sections",
+    "title": "Sekcje strony",
+    "fields": [
+        {
+            "key": "field_wn_sections",
+            "label": "Sekcje strony",
+            "name": "sections",
+            "aria-label": "",
+            "type": "flexible_content",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layouts": {
+                "layout_wn_hero": {
+                    "key": "layout_wn_hero",
+                    "name": "hero",
+                    "label": "Hero (otwarcie strony)",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_wn_sec_hero_tab_content",
+                            "label": "Treść",
+                            "name": "",
+                            "aria-label": "",
+                            "type": "tab",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "placement": "top",
+                            "endpoint": 0,
+                            "selected": 0,
+                            "parent_layout": "layout_wn_hero"
+                        },
+                        {
+                            "key": "field_wn_sec_hero_overline",
+                            "label": "Nadtytuł",
+                            "name": "overline",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Puste + włączony pas regionu = „Sudety · Góry Złote · Złoty Stok”.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "allow_in_bindings": 0,
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": "",
+                            "parent_layout": "layout_wn_hero"
+                        },
+                        {
+                            "key": "field_wn_sec_hero_region",
+                            "label": "Pokaż pas regionu",
+                            "name": "region",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "",
+                            "default_value": 1,
+                            "allow_in_bindings": 0,
+                            "ui": 1,
+                            "ui_on_text": "",
+                            "ui_off_text": "",
+                            "parent_layout": "layout_wn_hero"
+                        },
+                        {
+                            "key": "field_wn_sec_hero_heading",
+                            "label": "Nagłówek",
+                            "name": "heading",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Jako pierwsza sekcja strony to jest H1.",
+                            "required": 1,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "allow_in_bindings": 0,
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": "",
+                            "parent_layout": "layout_wn_hero"
+                        },
+                        {
+                            "key": "field_wn_sec_hero_text",
+                            "label": "Podtytuł",
+                            "name": "text",
+                            "aria-label": "",
+                            "type": "textarea",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "allow_in_bindings": 0,
+                            "rows": 2,
+                            "placeholder": "",
+                            "new_lines": "",
+                            "parent_layout": "layout_wn_hero"
+                        },
+                        {
+                            "key": "field_wn_sec_hero_button",
+                            "label": "Przycisk główny",
+                            "name": "button",
+                            "aria-label": "",
+                            "type": "link",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "array",
+                            "allow_in_bindings": 0,
+                            "parent_layout": "layout_wn_hero"
+                        },
+                        {
+                            "key": "field_wn_sec_hero_button_secondary",
+                            "label": "Przycisk drugi",
+                            "name": "button_secondary",
+                            "aria-label": "",
+                            "type": "link",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "array",
+                            "allow_in_bindings": 0,
+                            "parent_layout": "layout_wn_hero"
+                        },
+                        {
+                            "key": "field_wn_sec_hero_tab_media",
+                            "label": "Zdjęcie / wideo",
+                            "name": "",
+                            "aria-label": "",
+                            "type": "tab",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "placement": "top",
+                            "endpoint": 0,
+                            "selected": 0,
+                            "parent_layout": "layout_wn_hero"
+                        },
+                        {
+                            "key": "field_wn_sec_hero_image",
+                            "label": "Zdjęcie tła",
+                            "name": "image",
+                            "aria-label": "",
+                            "type": "image",
+                            "instructions": "Min. 2400 px szerokości. Spokojne miejsce na tekst po lewej stronie u dołu.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "id",
+                            "library": "all",
+                            "min_width": "",
+                            "min_height": "",
+                            "min_size": "",
+                            "max_width": "",
+                            "max_height": "",
+                            "max_size": "",
+                            "mime_types": "jpg,jpeg,png,webp,avif",
+                            "allow_in_bindings": 0,
+                            "preview_size": "medium",
+                            "parent_layout": "layout_wn_hero"
+                        },
+                        {
+                            "key": "field_wn_sec_hero_video",
+                            "label": "Wideo tła (opcjonalnie)",
+                            "name": "video",
+                            "aria-label": "",
+                            "type": "file",
+                            "instructions": "Krótka pętla bez dźwięku, do ~8 MB. Zdjęcie powyżej jest plakatem i wersją dla „ogranicz ruch”.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "url",
+                            "library": "all",
+                            "min_size": "",
+                            "max_size": "",
+                            "mime_types": "mp4,webm",
+                            "allow_in_bindings": 0,
+                            "parent_layout": "layout_wn_hero"
+                        },
+                        {
+                            "key": "field_wn_sec_hero_height",
+                            "label": "Wysokość",
+                            "name": "height",
+                            "aria-label": "",
+                            "type": "select",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "choices": {
+                                "full": "Pełny ekran",
+                                "medium": "Średnia (70% ekranu)"
+                            },
+                            "default_value": "full",
+                            "return_format": "value",
+                            "multiple": 0,
+                            "allow_null": 0,
+                            "allow_in_bindings": 0,
+                            "ui": 0,
+                            "ajax": 0,
+                            "placeholder": "",
+                            "create_options": 0,
+                            "save_options": 0,
+                            "parent_layout": "layout_wn_hero"
+                        },
+                        {
+                            "key": "field_wn_sec_hero_tab_look",
+                            "label": "Wygląd",
+                            "name": "",
+                            "aria-label": "",
+                            "type": "tab",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "placement": "top",
+                            "endpoint": 0,
+                            "selected": 0,
+                            "parent_layout": "layout_wn_hero"
+                        },
+                        {
+                            "key": "field_wn_sec_hero_background",
+                            "label": "Tło sekcji",
+                            "name": "background",
+                            "aria-label": "",
+                            "type": "select",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "34",
+                                "class": "",
+                                "id": ""
+                            },
+                            "choices": {
+                                "mist": "Mgła (jasne)",
+                                "basalt": "Bazalt (ciemne)",
+                                "wine": "Kolor wina – ciemny",
+                                "wine-light": "Kolor wina – jasny"
+                            },
+                            "default_value": "basalt",
+                            "return_format": "value",
+                            "multiple": 0,
+                            "allow_null": 0,
+                            "allow_in_bindings": 0,
+                            "ui": 0,
+                            "ajax": 0,
+                            "placeholder": "",
+                            "create_options": 0,
+                            "save_options": 0,
+                            "parent_layout": "layout_wn_hero"
+                        },
+                        {
+                            "key": "field_wn_sec_hero_wine_pair",
+                            "label": "Para kolorów wina",
+                            "name": "wine_pair",
+                            "aria-label": "",
+                            "type": "select",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": [
+                                [
+                                    {
+                                        "field": "field_wn_sec_hero_background",
+                                        "operator": "==",
+                                        "value": "wine"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "field": "field_wn_sec_hero_background",
+                                        "operator": "==",
+                                        "value": "wine-light"
+                                    }
+                                ]
+                            ],
+                            "wrapper": {
+                                "width": "33",
+                                "class": "",
+                                "id": ""
+                            },
+                            "choices": {
+                                "wrzosowe-pole": "Wrzosowe pole",
+                                "dzika-roza": "Dzika róża",
+                                "lesne-runo": "Leśne runo",
+                                "gorska-laka": "Górska łąka",
+                                "soczysta-morela": "Soczysta morela"
+                            },
+                            "default_value": "wrzosowe-pole",
+                            "return_format": "value",
+                            "multiple": 0,
+                            "allow_null": 0,
+                            "allow_in_bindings": 0,
+                            "ui": 0,
+                            "ajax": 0,
+                            "placeholder": "",
+                            "create_options": 0,
+                            "save_options": 0,
+                            "parent_layout": "layout_wn_hero"
+                        },
+                        {
+                            "key": "field_wn_sec_hero_anchor",
+                            "label": "Kotwica (id)",
+                            "name": "anchor",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Do linków typu #zwiedzanie. Bez spacji i polskich znaków.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "33",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "allow_in_bindings": 0,
+                            "placeholder": "np. zwiedzanie",
+                            "prepend": "",
+                            "append": "",
+                            "parent_layout": "layout_wn_hero"
+                        },
+                        {
+                            "key": "field_wn_sec_hero_sygnet",
+                            "label": "Sygnet w tle",
+                            "name": "sygnet",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "Duży, przycięty znak „a” jako dekoracja.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "",
+                            "default_value": 0,
+                            "allow_in_bindings": 0,
+                            "ui": 1,
+                            "ui_on_text": "",
+                            "ui_off_text": "",
+                            "parent_layout": "layout_wn_hero"
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
+                "layout_wn_facts": {
+                    "key": "layout_wn_facts",
+                    "name": "facts",
+                    "label": "Liczby / fakty (pasek)",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_wn_sec_facts_tab_content",
+                            "label": "Treść",
+                            "name": "",
+                            "aria-label": "",
+                            "type": "tab",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "placement": "top",
+                            "endpoint": 0,
+                            "selected": 0,
+                            "parent_layout": "layout_wn_facts"
+                        },
+                        {
+                            "key": "field_wn_sec_facts_heading",
+                            "label": "Nagłówek (opcjonalnie)",
+                            "name": "heading",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Puste = nagłówek tylko dla czytników ekranu: „W skrócie”.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "allow_in_bindings": 0,
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": "",
+                            "parent_layout": "layout_wn_facts"
+                        },
+                        {
+                            "key": "field_wn_sec_facts_items",
+                            "label": "Fakty",
+                            "name": "items",
+                            "aria-label": "",
+                            "type": "repeater",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "layout": "table",
+                            "pagination": 0,
+                            "min": 0,
+                            "max": 6,
+                            "collapsed": "",
+                            "button_label": "Dodaj fakt",
+                            "rows_per_page": 20,
+                            "sub_fields": [
+                                {
+                                    "key": "field_wn_sec_facts_items_label",
+                                    "label": "Etykieta",
+                                    "name": "label",
+                                    "aria-label": "",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "maxlength": "",
+                                    "allow_in_bindings": 0,
+                                    "placeholder": "Położenie",
+                                    "prepend": "",
+                                    "append": "",
+                                    "parent_repeater": "field_wn_sec_facts_items"
+                                },
+                                {
+                                    "key": "field_wn_sec_facts_items_value",
+                                    "label": "Wartość",
+                                    "name": "value",
+                                    "aria-label": "",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "maxlength": "",
+                                    "allow_in_bindings": 0,
+                                    "placeholder": "Podnóże Gór Złotych",
+                                    "prepend": "",
+                                    "append": "",
+                                    "parent_repeater": "field_wn_sec_facts_items"
+                                }
+                            ],
+                            "parent_layout": "layout_wn_facts"
+                        },
+                        {
+                            "key": "field_wn_sec_facts_tab_look",
+                            "label": "Wygląd",
+                            "name": "",
+                            "aria-label": "",
+                            "type": "tab",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "placement": "top",
+                            "endpoint": 0,
+                            "selected": 0,
+                            "parent_layout": "layout_wn_facts"
+                        },
+                        {
+                            "key": "field_wn_sec_facts_background",
+                            "label": "Tło sekcji",
+                            "name": "background",
+                            "aria-label": "",
+                            "type": "select",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "34",
+                                "class": "",
+                                "id": ""
+                            },
+                            "choices": {
+                                "mist": "Mgła (jasne)",
+                                "basalt": "Bazalt (ciemne)",
+                                "wine": "Kolor wina – ciemny",
+                                "wine-light": "Kolor wina – jasny"
+                            },
+                            "default_value": "mist",
+                            "return_format": "value",
+                            "multiple": 0,
+                            "allow_null": 0,
+                            "allow_in_bindings": 0,
+                            "ui": 0,
+                            "ajax": 0,
+                            "placeholder": "",
+                            "create_options": 0,
+                            "save_options": 0,
+                            "parent_layout": "layout_wn_facts"
+                        },
+                        {
+                            "key": "field_wn_sec_facts_wine_pair",
+                            "label": "Para kolorów wina",
+                            "name": "wine_pair",
+                            "aria-label": "",
+                            "type": "select",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": [
+                                [
+                                    {
+                                        "field": "field_wn_sec_facts_background",
+                                        "operator": "==",
+                                        "value": "wine"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "field": "field_wn_sec_facts_background",
+                                        "operator": "==",
+                                        "value": "wine-light"
+                                    }
+                                ]
+                            ],
+                            "wrapper": {
+                                "width": "33",
+                                "class": "",
+                                "id": ""
+                            },
+                            "choices": {
+                                "wrzosowe-pole": "Wrzosowe pole",
+                                "dzika-roza": "Dzika róża",
+                                "lesne-runo": "Leśne runo",
+                                "gorska-laka": "Górska łąka",
+                                "soczysta-morela": "Soczysta morela"
+                            },
+                            "default_value": "wrzosowe-pole",
+                            "return_format": "value",
+                            "multiple": 0,
+                            "allow_null": 0,
+                            "allow_in_bindings": 0,
+                            "ui": 0,
+                            "ajax": 0,
+                            "placeholder": "",
+                            "create_options": 0,
+                            "save_options": 0,
+                            "parent_layout": "layout_wn_facts"
+                        },
+                        {
+                            "key": "field_wn_sec_facts_anchor",
+                            "label": "Kotwica (id)",
+                            "name": "anchor",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Do linków typu #zwiedzanie. Bez spacji i polskich znaków.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "33",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "allow_in_bindings": 0,
+                            "placeholder": "np. zwiedzanie",
+                            "prepend": "",
+                            "append": "",
+                            "parent_layout": "layout_wn_facts"
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
+                "layout_wn_text_image": {
+                    "key": "layout_wn_text_image",
+                    "name": "text_image",
+                    "label": "Tekst + zdjęcie",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_wn_sec_text_image_tab_content",
+                            "label": "Treść",
+                            "name": "",
+                            "aria-label": "",
+                            "type": "tab",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "placement": "top",
+                            "endpoint": 0,
+                            "selected": 0,
+                            "parent_layout": "layout_wn_text_image"
+                        },
+                        {
+                            "key": "field_wn_sec_text_image_overline",
+                            "label": "Nadtytuł",
+                            "name": "overline",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "40",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "allow_in_bindings": 0,
+                            "placeholder": "np. Rzemiosło i miejsce",
+                            "prepend": "",
+                            "append": "",
+                            "parent_layout": "layout_wn_text_image"
+                        },
+                        {
+                            "key": "field_wn_sec_text_image_heading",
+                            "label": "Nagłówek",
+                            "name": "heading",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "60",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "allow_in_bindings": 0,
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": "",
+                            "parent_layout": "layout_wn_text_image"
+                        },
+                        {
+                            "key": "field_wn_sec_text_image_text",
+                            "label": "Treść",
+                            "name": "text",
+                            "aria-label": "",
+                            "type": "wysiwyg",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "allow_in_bindings": 0,
+                            "tabs": "visual",
+                            "toolbar": "basic",
+                            "media_upload": 0,
+                            "delay": 1,
+                            "parent_layout": "layout_wn_text_image"
+                        },
+                        {
+                            "key": "field_wn_sec_text_image_button",
+                            "label": "Przycisk",
+                            "name": "button",
+                            "aria-label": "",
+                            "type": "link",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "array",
+                            "allow_in_bindings": 0,
+                            "parent_layout": "layout_wn_text_image"
+                        },
+                        {
+                            "key": "field_wn_sec_text_image_tab_media",
+                            "label": "Zdjęcie",
+                            "name": "",
+                            "aria-label": "",
+                            "type": "tab",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "placement": "top",
+                            "endpoint": 0,
+                            "selected": 0,
+                            "parent_layout": "layout_wn_text_image"
+                        },
+                        {
+                            "key": "field_wn_sec_text_image_image",
+                            "label": "Zdjęcie",
+                            "name": "image",
+                            "aria-label": "",
+                            "type": "image",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "id",
+                            "library": "all",
+                            "min_width": "",
+                            "min_height": "",
+                            "min_size": "",
+                            "max_width": "",
+                            "max_height": "",
+                            "max_size": "",
+                            "mime_types": "jpg,jpeg,png,webp,avif",
+                            "allow_in_bindings": 0,
+                            "preview_size": "medium",
+                            "parent_layout": "layout_wn_text_image"
+                        },
+                        {
+                            "key": "field_wn_sec_text_image_image_side",
+                            "label": "Zdjęcie po stronie",
+                            "name": "image_side",
+                            "aria-label": "",
+                            "type": "select",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "choices": {
+                                "right": "Prawej",
+                                "left": "Lewej"
+                            },
+                            "default_value": "right",
+                            "return_format": "value",
+                            "multiple": 0,
+                            "allow_null": 0,
+                            "allow_in_bindings": 0,
+                            "ui": 0,
+                            "ajax": 0,
+                            "placeholder": "",
+                            "create_options": 0,
+                            "save_options": 0,
+                            "parent_layout": "layout_wn_text_image"
+                        },
+                        {
+                            "key": "field_wn_sec_text_image_tab_look",
+                            "label": "Wygląd",
+                            "name": "",
+                            "aria-label": "",
+                            "type": "tab",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "placement": "top",
+                            "endpoint": 0,
+                            "selected": 0,
+                            "parent_layout": "layout_wn_text_image"
+                        },
+                        {
+                            "key": "field_wn_sec_text_image_background",
+                            "label": "Tło sekcji",
+                            "name": "background",
+                            "aria-label": "",
+                            "type": "select",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "34",
+                                "class": "",
+                                "id": ""
+                            },
+                            "choices": {
+                                "mist": "Mgła (jasne)",
+                                "basalt": "Bazalt (ciemne)",
+                                "wine": "Kolor wina – ciemny",
+                                "wine-light": "Kolor wina – jasny"
+                            },
+                            "default_value": "mist",
+                            "return_format": "value",
+                            "multiple": 0,
+                            "allow_null": 0,
+                            "allow_in_bindings": 0,
+                            "ui": 0,
+                            "ajax": 0,
+                            "placeholder": "",
+                            "create_options": 0,
+                            "save_options": 0,
+                            "parent_layout": "layout_wn_text_image"
+                        },
+                        {
+                            "key": "field_wn_sec_text_image_wine_pair",
+                            "label": "Para kolorów wina",
+                            "name": "wine_pair",
+                            "aria-label": "",
+                            "type": "select",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": [
+                                [
+                                    {
+                                        "field": "field_wn_sec_text_image_background",
+                                        "operator": "==",
+                                        "value": "wine"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "field": "field_wn_sec_text_image_background",
+                                        "operator": "==",
+                                        "value": "wine-light"
+                                    }
+                                ]
+                            ],
+                            "wrapper": {
+                                "width": "33",
+                                "class": "",
+                                "id": ""
+                            },
+                            "choices": {
+                                "wrzosowe-pole": "Wrzosowe pole",
+                                "dzika-roza": "Dzika róża",
+                                "lesne-runo": "Leśne runo",
+                                "gorska-laka": "Górska łąka",
+                                "soczysta-morela": "Soczysta morela"
+                            },
+                            "default_value": "wrzosowe-pole",
+                            "return_format": "value",
+                            "multiple": 0,
+                            "allow_null": 0,
+                            "allow_in_bindings": 0,
+                            "ui": 0,
+                            "ajax": 0,
+                            "placeholder": "",
+                            "create_options": 0,
+                            "save_options": 0,
+                            "parent_layout": "layout_wn_text_image"
+                        },
+                        {
+                            "key": "field_wn_sec_text_image_anchor",
+                            "label": "Kotwica (id)",
+                            "name": "anchor",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Do linków typu #zwiedzanie. Bez spacji i polskich znaków.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "33",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "allow_in_bindings": 0,
+                            "placeholder": "np. zwiedzanie",
+                            "prepend": "",
+                            "append": "",
+                            "parent_layout": "layout_wn_text_image"
+                        },
+                        {
+                            "key": "field_wn_sec_text_image_sygnet",
+                            "label": "Sygnet w tle",
+                            "name": "sygnet",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "Duży, przycięty znak „a” jako dekoracja.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "",
+                            "default_value": 0,
+                            "allow_in_bindings": 0,
+                            "ui": 1,
+                            "ui_on_text": "",
+                            "ui_off_text": "",
+                            "parent_layout": "layout_wn_text_image"
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
+                "layout_wn_gallery": {
+                    "key": "layout_wn_gallery",
+                    "name": "gallery",
+                    "label": "Galeria",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_wn_sec_gallery_tab_content",
+                            "label": "Treść",
+                            "name": "",
+                            "aria-label": "",
+                            "type": "tab",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "placement": "top",
+                            "endpoint": 0,
+                            "selected": 0,
+                            "parent_layout": "layout_wn_gallery"
+                        },
+                        {
+                            "key": "field_wn_sec_gallery_overline",
+                            "label": "Nadtytuł",
+                            "name": "overline",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "40",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "allow_in_bindings": 0,
+                            "placeholder": "np. Rzemiosło i miejsce",
+                            "prepend": "",
+                            "append": "",
+                            "parent_layout": "layout_wn_gallery"
+                        },
+                        {
+                            "key": "field_wn_sec_gallery_heading",
+                            "label": "Nagłówek",
+                            "name": "heading",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "60",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "allow_in_bindings": 0,
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": "",
+                            "parent_layout": "layout_wn_gallery"
+                        },
+                        {
+                            "key": "field_wn_sec_gallery_text",
+                            "label": "Wprowadzenie",
+                            "name": "text",
+                            "aria-label": "",
+                            "type": "textarea",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "allow_in_bindings": 0,
+                            "rows": 3,
+                            "placeholder": "",
+                            "new_lines": "",
+                            "parent_layout": "layout_wn_gallery"
+                        },
+                        {
+                            "key": "field_wn_sec_gallery_images",
+                            "label": "Zdjęcia",
+                            "name": "images",
+                            "aria-label": "",
+                            "type": "gallery",
+                            "instructions": "Najlepiej 3, 4 lub 6 zdjęć. Podpis zdjęcia z biblioteki mediów pojawi się pod nim.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "id",
+                            "library": "all",
+                            "min": "",
+                            "max": "",
+                            "min_width": "",
+                            "min_height": "",
+                            "min_size": "",
+                            "max_width": "",
+                            "max_height": "",
+                            "max_size": "",
+                            "mime_types": "jpg,jpeg,png,webp,avif",
+                            "insert": "append",
+                            "preview_size": "medium",
+                            "parent_layout": "layout_wn_gallery"
+                        },
+                        {
+                            "key": "field_wn_sec_gallery_tab_look",
+                            "label": "Wygląd",
+                            "name": "",
+                            "aria-label": "",
+                            "type": "tab",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "placement": "top",
+                            "endpoint": 0,
+                            "selected": 0,
+                            "parent_layout": "layout_wn_gallery"
+                        },
+                        {
+                            "key": "field_wn_sec_gallery_background",
+                            "label": "Tło sekcji",
+                            "name": "background",
+                            "aria-label": "",
+                            "type": "select",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "34",
+                                "class": "",
+                                "id": ""
+                            },
+                            "choices": {
+                                "mist": "Mgła (jasne)",
+                                "basalt": "Bazalt (ciemne)",
+                                "wine": "Kolor wina – ciemny",
+                                "wine-light": "Kolor wina – jasny"
+                            },
+                            "default_value": "mist",
+                            "return_format": "value",
+                            "multiple": 0,
+                            "allow_null": 0,
+                            "allow_in_bindings": 0,
+                            "ui": 0,
+                            "ajax": 0,
+                            "placeholder": "",
+                            "create_options": 0,
+                            "save_options": 0,
+                            "parent_layout": "layout_wn_gallery"
+                        },
+                        {
+                            "key": "field_wn_sec_gallery_wine_pair",
+                            "label": "Para kolorów wina",
+                            "name": "wine_pair",
+                            "aria-label": "",
+                            "type": "select",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": [
+                                [
+                                    {
+                                        "field": "field_wn_sec_gallery_background",
+                                        "operator": "==",
+                                        "value": "wine"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "field": "field_wn_sec_gallery_background",
+                                        "operator": "==",
+                                        "value": "wine-light"
+                                    }
+                                ]
+                            ],
+                            "wrapper": {
+                                "width": "33",
+                                "class": "",
+                                "id": ""
+                            },
+                            "choices": {
+                                "wrzosowe-pole": "Wrzosowe pole",
+                                "dzika-roza": "Dzika róża",
+                                "lesne-runo": "Leśne runo",
+                                "gorska-laka": "Górska łąka",
+                                "soczysta-morela": "Soczysta morela"
+                            },
+                            "default_value": "wrzosowe-pole",
+                            "return_format": "value",
+                            "multiple": 0,
+                            "allow_null": 0,
+                            "allow_in_bindings": 0,
+                            "ui": 0,
+                            "ajax": 0,
+                            "placeholder": "",
+                            "create_options": 0,
+                            "save_options": 0,
+                            "parent_layout": "layout_wn_gallery"
+                        },
+                        {
+                            "key": "field_wn_sec_gallery_anchor",
+                            "label": "Kotwica (id)",
+                            "name": "anchor",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Do linków typu #zwiedzanie. Bez spacji i polskich znaków.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "33",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "allow_in_bindings": 0,
+                            "placeholder": "np. zwiedzanie",
+                            "prepend": "",
+                            "append": "",
+                            "parent_layout": "layout_wn_gallery"
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
+                "layout_wn_wines": {
+                    "key": "layout_wn_wines",
+                    "name": "wines",
+                    "label": "Wybrane wina",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_wn_sec_wines_tab_content",
+                            "label": "Treść",
+                            "name": "",
+                            "aria-label": "",
+                            "type": "tab",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "placement": "top",
+                            "endpoint": 0,
+                            "selected": 0,
+                            "parent_layout": "layout_wn_wines"
+                        },
+                        {
+                            "key": "field_wn_sec_wines_overline",
+                            "label": "Nadtytuł",
+                            "name": "overline",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "40",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "allow_in_bindings": 0,
+                            "placeholder": "np. Rzemiosło i miejsce",
+                            "prepend": "",
+                            "append": "",
+                            "parent_layout": "layout_wn_wines"
+                        },
+                        {
+                            "key": "field_wn_sec_wines_heading",
+                            "label": "Nagłówek",
+                            "name": "heading",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "60",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "allow_in_bindings": 0,
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": "",
+                            "parent_layout": "layout_wn_wines"
+                        },
+                        {
+                            "key": "field_wn_sec_wines_text",
+                            "label": "Wprowadzenie",
+                            "name": "text",
+                            "aria-label": "",
+                            "type": "textarea",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "allow_in_bindings": 0,
+                            "rows": 3,
+                            "placeholder": "",
+                            "new_lines": "",
+                            "parent_layout": "layout_wn_wines"
+                        },
+                        {
+                            "key": "field_wn_sec_wines_wines",
+                            "label": "Wina",
+                            "name": "wines",
+                            "aria-label": "",
+                            "type": "relationship",
+                            "instructions": "Kolejność kart = kolejność tutaj. Każda karta ma kolory swojego wina.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "post_type": [
+                                "wino"
+                            ],
+                            "post_status": "",
+                            "taxonomy": "",
+                            "filters": [
+                                "search",
+                                "taxonomy"
+                            ],
+                            "return_format": "id",
+                            "min": "",
+                            "max": 8,
+                            "allow_in_bindings": 0,
+                            "elements": [
+                                "featured_image"
+                            ],
+                            "bidirectional": 0,
+                            "bidirectional_target": [],
+                            "parent_layout": "layout_wn_wines"
+                        },
+                        {
+                            "key": "field_wn_sec_wines_button",
+                            "label": "Przycisk pod kartami",
+                            "name": "button",
+                            "aria-label": "",
+                            "type": "link",
+                            "instructions": "Np. „Wszystkie wina” → strona Nasze wina.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "array",
+                            "allow_in_bindings": 0,
+                            "parent_layout": "layout_wn_wines"
+                        },
+                        {
+                            "key": "field_wn_sec_wines_tab_look",
+                            "label": "Wygląd",
+                            "name": "",
+                            "aria-label": "",
+                            "type": "tab",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "placement": "top",
+                            "endpoint": 0,
+                            "selected": 0,
+                            "parent_layout": "layout_wn_wines"
+                        },
+                        {
+                            "key": "field_wn_sec_wines_background",
+                            "label": "Tło sekcji",
+                            "name": "background",
+                            "aria-label": "",
+                            "type": "select",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "34",
+                                "class": "",
+                                "id": ""
+                            },
+                            "choices": {
+                                "mist": "Mgła (jasne)",
+                                "basalt": "Bazalt (ciemne)",
+                                "wine": "Kolor wina – ciemny",
+                                "wine-light": "Kolor wina – jasny"
+                            },
+                            "default_value": "mist",
+                            "return_format": "value",
+                            "multiple": 0,
+                            "allow_null": 0,
+                            "allow_in_bindings": 0,
+                            "ui": 0,
+                            "ajax": 0,
+                            "placeholder": "",
+                            "create_options": 0,
+                            "save_options": 0,
+                            "parent_layout": "layout_wn_wines"
+                        },
+                        {
+                            "key": "field_wn_sec_wines_wine_pair",
+                            "label": "Para kolorów wina",
+                            "name": "wine_pair",
+                            "aria-label": "",
+                            "type": "select",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": [
+                                [
+                                    {
+                                        "field": "field_wn_sec_wines_background",
+                                        "operator": "==",
+                                        "value": "wine"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "field": "field_wn_sec_wines_background",
+                                        "operator": "==",
+                                        "value": "wine-light"
+                                    }
+                                ]
+                            ],
+                            "wrapper": {
+                                "width": "33",
+                                "class": "",
+                                "id": ""
+                            },
+                            "choices": {
+                                "wrzosowe-pole": "Wrzosowe pole",
+                                "dzika-roza": "Dzika róża",
+                                "lesne-runo": "Leśne runo",
+                                "gorska-laka": "Górska łąka",
+                                "soczysta-morela": "Soczysta morela"
+                            },
+                            "default_value": "wrzosowe-pole",
+                            "return_format": "value",
+                            "multiple": 0,
+                            "allow_null": 0,
+                            "allow_in_bindings": 0,
+                            "ui": 0,
+                            "ajax": 0,
+                            "placeholder": "",
+                            "create_options": 0,
+                            "save_options": 0,
+                            "parent_layout": "layout_wn_wines"
+                        },
+                        {
+                            "key": "field_wn_sec_wines_anchor",
+                            "label": "Kotwica (id)",
+                            "name": "anchor",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Do linków typu #zwiedzanie. Bez spacji i polskich znaków.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "33",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "allow_in_bindings": 0,
+                            "placeholder": "np. zwiedzanie",
+                            "prepend": "",
+                            "append": "",
+                            "parent_layout": "layout_wn_wines"
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
+                "layout_wn_quote": {
+                    "key": "layout_wn_quote",
+                    "name": "quote",
+                    "label": "Cytat / historia",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_wn_sec_quote_tab_content",
+                            "label": "Treść",
+                            "name": "",
+                            "aria-label": "",
+                            "type": "tab",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "placement": "top",
+                            "endpoint": 0,
+                            "selected": 0,
+                            "parent_layout": "layout_wn_quote"
+                        },
+                        {
+                            "key": "field_wn_sec_quote_overline",
+                            "label": "Nadtytuł",
+                            "name": "overline",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "40",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "allow_in_bindings": 0,
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": "",
+                            "parent_layout": "layout_wn_quote"
+                        },
+                        {
+                            "key": "field_wn_sec_quote_quote",
+                            "label": "Cytat lub krótka historia",
+                            "name": "quote",
+                            "aria-label": "",
+                            "type": "textarea",
+                            "instructions": "",
+                            "required": 1,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "allow_in_bindings": 0,
+                            "rows": 4,
+                            "placeholder": "",
+                            "new_lines": "",
+                            "parent_layout": "layout_wn_quote"
+                        },
+                        {
+                            "key": "field_wn_sec_quote_author",
+                            "label": "Autor / podpis",
+                            "name": "author",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "allow_in_bindings": 0,
+                            "placeholder": "np. Imię – rola w winnicy",
+                            "prepend": "",
+                            "append": "",
+                            "parent_layout": "layout_wn_quote"
+                        },
+                        {
+                            "key": "field_wn_sec_quote_image",
+                            "label": "Zdjęcie (opcjonalnie)",
+                            "name": "image",
+                            "aria-label": "",
+                            "type": "image",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "id",
+                            "library": "all",
+                            "min_width": "",
+                            "min_height": "",
+                            "min_size": "",
+                            "max_width": "",
+                            "max_height": "",
+                            "max_size": "",
+                            "mime_types": "jpg,jpeg,png,webp,avif",
+                            "allow_in_bindings": 0,
+                            "preview_size": "medium",
+                            "parent_layout": "layout_wn_quote"
+                        },
+                        {
+                            "key": "field_wn_sec_quote_tab_look",
+                            "label": "Wygląd",
+                            "name": "",
+                            "aria-label": "",
+                            "type": "tab",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "placement": "top",
+                            "endpoint": 0,
+                            "selected": 0,
+                            "parent_layout": "layout_wn_quote"
+                        },
+                        {
+                            "key": "field_wn_sec_quote_background",
+                            "label": "Tło sekcji",
+                            "name": "background",
+                            "aria-label": "",
+                            "type": "select",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "34",
+                                "class": "",
+                                "id": ""
+                            },
+                            "choices": {
+                                "mist": "Mgła (jasne)",
+                                "basalt": "Bazalt (ciemne)",
+                                "wine": "Kolor wina – ciemny",
+                                "wine-light": "Kolor wina – jasny"
+                            },
+                            "default_value": "wine",
+                            "return_format": "value",
+                            "multiple": 0,
+                            "allow_null": 0,
+                            "allow_in_bindings": 0,
+                            "ui": 0,
+                            "ajax": 0,
+                            "placeholder": "",
+                            "create_options": 0,
+                            "save_options": 0,
+                            "parent_layout": "layout_wn_quote"
+                        },
+                        {
+                            "key": "field_wn_sec_quote_wine_pair",
+                            "label": "Para kolorów wina",
+                            "name": "wine_pair",
+                            "aria-label": "",
+                            "type": "select",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": [
+                                [
+                                    {
+                                        "field": "field_wn_sec_quote_background",
+                                        "operator": "==",
+                                        "value": "wine"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "field": "field_wn_sec_quote_background",
+                                        "operator": "==",
+                                        "value": "wine-light"
+                                    }
+                                ]
+                            ],
+                            "wrapper": {
+                                "width": "33",
+                                "class": "",
+                                "id": ""
+                            },
+                            "choices": {
+                                "wrzosowe-pole": "Wrzosowe pole",
+                                "dzika-roza": "Dzika róża",
+                                "lesne-runo": "Leśne runo",
+                                "gorska-laka": "Górska łąka",
+                                "soczysta-morela": "Soczysta morela"
+                            },
+                            "default_value": "wrzosowe-pole",
+                            "return_format": "value",
+                            "multiple": 0,
+                            "allow_null": 0,
+                            "allow_in_bindings": 0,
+                            "ui": 0,
+                            "ajax": 0,
+                            "placeholder": "",
+                            "create_options": 0,
+                            "save_options": 0,
+                            "parent_layout": "layout_wn_quote"
+                        },
+                        {
+                            "key": "field_wn_sec_quote_anchor",
+                            "label": "Kotwica (id)",
+                            "name": "anchor",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Do linków typu #zwiedzanie. Bez spacji i polskich znaków.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "33",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "allow_in_bindings": 0,
+                            "placeholder": "np. zwiedzanie",
+                            "prepend": "",
+                            "append": "",
+                            "parent_layout": "layout_wn_quote"
+                        },
+                        {
+                            "key": "field_wn_sec_quote_sygnet",
+                            "label": "Sygnet w tle",
+                            "name": "sygnet",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "Duży, przycięty znak „a” jako dekoracja.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "",
+                            "default_value": 0,
+                            "allow_in_bindings": 0,
+                            "ui": 1,
+                            "ui_on_text": "",
+                            "ui_off_text": "",
+                            "parent_layout": "layout_wn_quote"
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
+                "layout_wn_varieties": {
+                    "key": "layout_wn_varieties",
+                    "name": "varieties",
+                    "label": "Szczepy",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_wn_sec_varieties_tab_content",
+                            "label": "Treść",
+                            "name": "",
+                            "aria-label": "",
+                            "type": "tab",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "placement": "top",
+                            "endpoint": 0,
+                            "selected": 0,
+                            "parent_layout": "layout_wn_varieties"
+                        },
+                        {
+                            "key": "field_wn_sec_varieties_overline",
+                            "label": "Nadtytuł",
+                            "name": "overline",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "40",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "allow_in_bindings": 0,
+                            "placeholder": "np. Rzemiosło i miejsce",
+                            "prepend": "",
+                            "append": "",
+                            "parent_layout": "layout_wn_varieties"
+                        },
+                        {
+                            "key": "field_wn_sec_varieties_heading",
+                            "label": "Nagłówek",
+                            "name": "heading",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "60",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "allow_in_bindings": 0,
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": "",
+                            "parent_layout": "layout_wn_varieties"
+                        },
+                        {
+                            "key": "field_wn_sec_varieties_text",
+                            "label": "Treść",
+                            "name": "text",
+                            "aria-label": "",
+                            "type": "wysiwyg",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "allow_in_bindings": 0,
+                            "tabs": "visual",
+                            "toolbar": "basic",
+                            "media_upload": 0,
+                            "delay": 1,
+                            "parent_layout": "layout_wn_varieties"
+                        },
+                        {
+                            "key": "field_wn_sec_varieties_items",
+                            "label": "Szczepy",
+                            "name": "items",
+                            "aria-label": "",
+                            "type": "repeater",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "layout": "table",
+                            "pagination": 0,
+                            "min": 0,
+                            "max": 0,
+                            "collapsed": "",
+                            "button_label": "Dodaj szczep",
+                            "rows_per_page": 20,
+                            "sub_fields": [
+                                {
+                                    "key": "field_wn_sec_varieties_items_name",
+                                    "label": "Nazwa",
+                                    "name": "name",
+                                    "aria-label": "",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "40",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "maxlength": "",
+                                    "allow_in_bindings": 0,
+                                    "placeholder": "",
+                                    "prepend": "",
+                                    "append": "",
+                                    "parent_repeater": "field_wn_sec_varieties_items"
+                                },
+                                {
+                                    "key": "field_wn_sec_varieties_items_type",
+                                    "label": "Typ",
+                                    "name": "type",
+                                    "aria-label": "",
+                                    "type": "select",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "20",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "choices": {
+                                        "white": "Biały",
+                                        "red": "Czerwony"
+                                    },
+                                    "default_value": "white",
+                                    "return_format": "value",
+                                    "multiple": 0,
+                                    "allow_null": 0,
+                                    "allow_in_bindings": 0,
+                                    "ui": 0,
+                                    "ajax": 0,
+                                    "placeholder": "",
+                                    "create_options": 0,
+                                    "save_options": 0,
+                                    "parent_repeater": "field_wn_sec_varieties_items"
+                                },
+                                {
+                                    "key": "field_wn_sec_varieties_items_description",
+                                    "label": "Krótki opis",
+                                    "name": "description",
+                                    "aria-label": "",
+                                    "type": "textarea",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "40",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "maxlength": "",
+                                    "allow_in_bindings": 0,
+                                    "rows": 2,
+                                    "placeholder": "",
+                                    "new_lines": "",
+                                    "parent_repeater": "field_wn_sec_varieties_items"
+                                }
+                            ],
+                            "parent_layout": "layout_wn_varieties"
+                        },
+                        {
+                            "key": "field_wn_sec_varieties_tab_look",
+                            "label": "Wygląd",
+                            "name": "",
+                            "aria-label": "",
+                            "type": "tab",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "placement": "top",
+                            "endpoint": 0,
+                            "selected": 0,
+                            "parent_layout": "layout_wn_varieties"
+                        },
+                        {
+                            "key": "field_wn_sec_varieties_background",
+                            "label": "Tło sekcji",
+                            "name": "background",
+                            "aria-label": "",
+                            "type": "select",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "34",
+                                "class": "",
+                                "id": ""
+                            },
+                            "choices": {
+                                "mist": "Mgła (jasne)",
+                                "basalt": "Bazalt (ciemne)",
+                                "wine": "Kolor wina – ciemny",
+                                "wine-light": "Kolor wina – jasny"
+                            },
+                            "default_value": "basalt",
+                            "return_format": "value",
+                            "multiple": 0,
+                            "allow_null": 0,
+                            "allow_in_bindings": 0,
+                            "ui": 0,
+                            "ajax": 0,
+                            "placeholder": "",
+                            "create_options": 0,
+                            "save_options": 0,
+                            "parent_layout": "layout_wn_varieties"
+                        },
+                        {
+                            "key": "field_wn_sec_varieties_wine_pair",
+                            "label": "Para kolorów wina",
+                            "name": "wine_pair",
+                            "aria-label": "",
+                            "type": "select",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": [
+                                [
+                                    {
+                                        "field": "field_wn_sec_varieties_background",
+                                        "operator": "==",
+                                        "value": "wine"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "field": "field_wn_sec_varieties_background",
+                                        "operator": "==",
+                                        "value": "wine-light"
+                                    }
+                                ]
+                            ],
+                            "wrapper": {
+                                "width": "33",
+                                "class": "",
+                                "id": ""
+                            },
+                            "choices": {
+                                "wrzosowe-pole": "Wrzosowe pole",
+                                "dzika-roza": "Dzika róża",
+                                "lesne-runo": "Leśne runo",
+                                "gorska-laka": "Górska łąka",
+                                "soczysta-morela": "Soczysta morela"
+                            },
+                            "default_value": "wrzosowe-pole",
+                            "return_format": "value",
+                            "multiple": 0,
+                            "allow_null": 0,
+                            "allow_in_bindings": 0,
+                            "ui": 0,
+                            "ajax": 0,
+                            "placeholder": "",
+                            "create_options": 0,
+                            "save_options": 0,
+                            "parent_layout": "layout_wn_varieties"
+                        },
+                        {
+                            "key": "field_wn_sec_varieties_anchor",
+                            "label": "Kotwica (id)",
+                            "name": "anchor",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Do linków typu #zwiedzanie. Bez spacji i polskich znaków.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "33",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "allow_in_bindings": 0,
+                            "placeholder": "np. zwiedzanie",
+                            "prepend": "",
+                            "append": "",
+                            "parent_layout": "layout_wn_varieties"
+                        },
+                        {
+                            "key": "field_wn_sec_varieties_sygnet",
+                            "label": "Sygnet w tle",
+                            "name": "sygnet",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "Duży, przycięty znak „a” jako dekoracja.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "",
+                            "default_value": 0,
+                            "allow_in_bindings": 0,
+                            "ui": 1,
+                            "ui_on_text": "",
+                            "ui_off_text": "",
+                            "parent_layout": "layout_wn_varieties"
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
+                "layout_wn_offers": {
+                    "key": "layout_wn_offers",
+                    "name": "offers",
+                    "label": "Zwiedzanie i degustacje (karty)",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_wn_sec_offers_tab_content",
+                            "label": "Treść",
+                            "name": "",
+                            "aria-label": "",
+                            "type": "tab",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "placement": "top",
+                            "endpoint": 0,
+                            "selected": 0,
+                            "parent_layout": "layout_wn_offers"
+                        },
+                        {
+                            "key": "field_wn_sec_offers_overline",
+                            "label": "Nadtytuł",
+                            "name": "overline",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "40",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "allow_in_bindings": 0,
+                            "placeholder": "np. Rzemiosło i miejsce",
+                            "prepend": "",
+                            "append": "",
+                            "parent_layout": "layout_wn_offers"
+                        },
+                        {
+                            "key": "field_wn_sec_offers_heading",
+                            "label": "Nagłówek",
+                            "name": "heading",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "60",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "allow_in_bindings": 0,
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": "",
+                            "parent_layout": "layout_wn_offers"
+                        },
+                        {
+                            "key": "field_wn_sec_offers_text",
+                            "label": "Wprowadzenie",
+                            "name": "text",
+                            "aria-label": "",
+                            "type": "textarea",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "allow_in_bindings": 0,
+                            "rows": 3,
+                            "placeholder": "",
+                            "new_lines": "",
+                            "parent_layout": "layout_wn_offers"
+                        },
+                        {
+                            "key": "field_wn_sec_offers_cards",
+                            "label": "Karty",
+                            "name": "cards",
+                            "aria-label": "",
+                            "type": "repeater",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "layout": "block",
+                            "pagination": 0,
+                            "min": 0,
+                            "max": 4,
+                            "collapsed": "",
+                            "button_label": "Dodaj kartę",
+                            "rows_per_page": 20,
+                            "sub_fields": [
+                                {
+                                    "key": "field_wn_sec_offers_cards_title",
+                                    "label": "Nazwa",
+                                    "name": "title",
+                                    "aria-label": "",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "60",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "maxlength": "",
+                                    "allow_in_bindings": 0,
+                                    "placeholder": "",
+                                    "prepend": "",
+                                    "append": "",
+                                    "parent_repeater": "field_wn_sec_offers_cards"
+                                },
+                                {
+                                    "key": "field_wn_sec_offers_cards_meta",
+                                    "label": "Informacja",
+                                    "name": "meta",
+                                    "aria-label": "",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "40",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "maxlength": "",
+                                    "allow_in_bindings": 0,
+                                    "placeholder": "np. 90 min · do 10 osób",
+                                    "prepend": "",
+                                    "append": "",
+                                    "parent_repeater": "field_wn_sec_offers_cards"
+                                },
+                                {
+                                    "key": "field_wn_sec_offers_cards_description",
+                                    "label": "Opis",
+                                    "name": "description",
+                                    "aria-label": "",
+                                    "type": "textarea",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "maxlength": "",
+                                    "allow_in_bindings": 0,
+                                    "rows": 3,
+                                    "placeholder": "",
+                                    "new_lines": "",
+                                    "parent_repeater": "field_wn_sec_offers_cards"
+                                },
+                                {
+                                    "key": "field_wn_sec_offers_cards_includes",
+                                    "label": "W programie",
+                                    "name": "includes",
+                                    "aria-label": "",
+                                    "type": "textarea",
+                                    "instructions": "Każdy punkt w nowej linii.",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "maxlength": "",
+                                    "allow_in_bindings": 0,
+                                    "rows": 4,
+                                    "placeholder": "",
+                                    "new_lines": "",
+                                    "parent_repeater": "field_wn_sec_offers_cards"
+                                },
+                                {
+                                    "key": "field_wn_sec_offers_cards_button",
+                                    "label": "Przycisk",
+                                    "name": "button",
+                                    "aria-label": "",
+                                    "type": "link",
+                                    "instructions": "Np. „Zapytaj o termin” → Kontakt.",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "return_format": "array",
+                                    "allow_in_bindings": 0,
+                                    "parent_repeater": "field_wn_sec_offers_cards"
+                                },
+                                {
+                                    "key": "field_wn_sec_offers_cards_featured",
+                                    "label": "Wyróżniona karta",
+                                    "name": "featured",
+                                    "aria-label": "",
+                                    "type": "true_false",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "message": "",
+                                    "default_value": 0,
+                                    "allow_in_bindings": 0,
+                                    "ui": 1,
+                                    "ui_on_text": "",
+                                    "ui_off_text": "",
+                                    "parent_repeater": "field_wn_sec_offers_cards"
+                                }
+                            ],
+                            "parent_layout": "layout_wn_offers"
+                        },
+                        {
+                            "key": "field_wn_sec_offers_tab_look",
+                            "label": "Wygląd",
+                            "name": "",
+                            "aria-label": "",
+                            "type": "tab",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "placement": "top",
+                            "endpoint": 0,
+                            "selected": 0,
+                            "parent_layout": "layout_wn_offers"
+                        },
+                        {
+                            "key": "field_wn_sec_offers_background",
+                            "label": "Tło sekcji",
+                            "name": "background",
+                            "aria-label": "",
+                            "type": "select",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "34",
+                                "class": "",
+                                "id": ""
+                            },
+                            "choices": {
+                                "mist": "Mgła (jasne)",
+                                "basalt": "Bazalt (ciemne)",
+                                "wine": "Kolor wina – ciemny",
+                                "wine-light": "Kolor wina – jasny"
+                            },
+                            "default_value": "mist",
+                            "return_format": "value",
+                            "multiple": 0,
+                            "allow_null": 0,
+                            "allow_in_bindings": 0,
+                            "ui": 0,
+                            "ajax": 0,
+                            "placeholder": "",
+                            "create_options": 0,
+                            "save_options": 0,
+                            "parent_layout": "layout_wn_offers"
+                        },
+                        {
+                            "key": "field_wn_sec_offers_wine_pair",
+                            "label": "Para kolorów wina",
+                            "name": "wine_pair",
+                            "aria-label": "",
+                            "type": "select",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": [
+                                [
+                                    {
+                                        "field": "field_wn_sec_offers_background",
+                                        "operator": "==",
+                                        "value": "wine"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "field": "field_wn_sec_offers_background",
+                                        "operator": "==",
+                                        "value": "wine-light"
+                                    }
+                                ]
+                            ],
+                            "wrapper": {
+                                "width": "33",
+                                "class": "",
+                                "id": ""
+                            },
+                            "choices": {
+                                "wrzosowe-pole": "Wrzosowe pole",
+                                "dzika-roza": "Dzika róża",
+                                "lesne-runo": "Leśne runo",
+                                "gorska-laka": "Górska łąka",
+                                "soczysta-morela": "Soczysta morela"
+                            },
+                            "default_value": "wrzosowe-pole",
+                            "return_format": "value",
+                            "multiple": 0,
+                            "allow_null": 0,
+                            "allow_in_bindings": 0,
+                            "ui": 0,
+                            "ajax": 0,
+                            "placeholder": "",
+                            "create_options": 0,
+                            "save_options": 0,
+                            "parent_layout": "layout_wn_offers"
+                        },
+                        {
+                            "key": "field_wn_sec_offers_anchor",
+                            "label": "Kotwica (id)",
+                            "name": "anchor",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Do linków typu #zwiedzanie. Bez spacji i polskich znaków.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "33",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "allow_in_bindings": 0,
+                            "placeholder": "np. zwiedzanie",
+                            "prepend": "",
+                            "append": "",
+                            "parent_layout": "layout_wn_offers"
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
+                "layout_wn_cta": {
+                    "key": "layout_wn_cta",
+                    "name": "cta",
+                    "label": "Zaproszenie (CTA)",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_wn_sec_cta_tab_content",
+                            "label": "Treść",
+                            "name": "",
+                            "aria-label": "",
+                            "type": "tab",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "placement": "top",
+                            "endpoint": 0,
+                            "selected": 0,
+                            "parent_layout": "layout_wn_cta"
+                        },
+                        {
+                            "key": "field_wn_sec_cta_overline",
+                            "label": "Nadtytuł",
+                            "name": "overline",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "40",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "allow_in_bindings": 0,
+                            "placeholder": "np. Rzemiosło i miejsce",
+                            "prepend": "",
+                            "append": "",
+                            "parent_layout": "layout_wn_cta"
+                        },
+                        {
+                            "key": "field_wn_sec_cta_heading",
+                            "label": "Nagłówek",
+                            "name": "heading",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "60",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "allow_in_bindings": 0,
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": "",
+                            "parent_layout": "layout_wn_cta"
+                        },
+                        {
+                            "key": "field_wn_sec_cta_text",
+                            "label": "Wprowadzenie",
+                            "name": "text",
+                            "aria-label": "",
+                            "type": "textarea",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "allow_in_bindings": 0,
+                            "rows": 3,
+                            "placeholder": "",
+                            "new_lines": "",
+                            "parent_layout": "layout_wn_cta"
+                        },
+                        {
+                            "key": "field_wn_sec_cta_button",
+                            "label": "Przycisk główny",
+                            "name": "button",
+                            "aria-label": "",
+                            "type": "link",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "array",
+                            "allow_in_bindings": 0,
+                            "parent_layout": "layout_wn_cta"
+                        },
+                        {
+                            "key": "field_wn_sec_cta_button_secondary",
+                            "label": "Przycisk drugi",
+                            "name": "button_secondary",
+                            "aria-label": "",
+                            "type": "link",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "array",
+                            "allow_in_bindings": 0,
+                            "parent_layout": "layout_wn_cta"
+                        },
+                        {
+                            "key": "field_wn_sec_cta_image",
+                            "label": "Zdjęcie (opcjonalnie)",
+                            "name": "image",
+                            "aria-label": "",
+                            "type": "image",
+                            "instructions": "Pokazane obok tekstu.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "id",
+                            "library": "all",
+                            "min_width": "",
+                            "min_height": "",
+                            "min_size": "",
+                            "max_width": "",
+                            "max_height": "",
+                            "max_size": "",
+                            "mime_types": "jpg,jpeg,png,webp,avif",
+                            "allow_in_bindings": 0,
+                            "preview_size": "medium",
+                            "parent_layout": "layout_wn_cta"
+                        },
+                        {
+                            "key": "field_wn_sec_cta_tab_look",
+                            "label": "Wygląd",
+                            "name": "",
+                            "aria-label": "",
+                            "type": "tab",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "placement": "top",
+                            "endpoint": 0,
+                            "selected": 0,
+                            "parent_layout": "layout_wn_cta"
+                        },
+                        {
+                            "key": "field_wn_sec_cta_background",
+                            "label": "Tło sekcji",
+                            "name": "background",
+                            "aria-label": "",
+                            "type": "select",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "34",
+                                "class": "",
+                                "id": ""
+                            },
+                            "choices": {
+                                "mist": "Mgła (jasne)",
+                                "basalt": "Bazalt (ciemne)",
+                                "wine": "Kolor wina – ciemny",
+                                "wine-light": "Kolor wina – jasny"
+                            },
+                            "default_value": "wine-light",
+                            "return_format": "value",
+                            "multiple": 0,
+                            "allow_null": 0,
+                            "allow_in_bindings": 0,
+                            "ui": 0,
+                            "ajax": 0,
+                            "placeholder": "",
+                            "create_options": 0,
+                            "save_options": 0,
+                            "parent_layout": "layout_wn_cta"
+                        },
+                        {
+                            "key": "field_wn_sec_cta_wine_pair",
+                            "label": "Para kolorów wina",
+                            "name": "wine_pair",
+                            "aria-label": "",
+                            "type": "select",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": [
+                                [
+                                    {
+                                        "field": "field_wn_sec_cta_background",
+                                        "operator": "==",
+                                        "value": "wine"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "field": "field_wn_sec_cta_background",
+                                        "operator": "==",
+                                        "value": "wine-light"
+                                    }
+                                ]
+                            ],
+                            "wrapper": {
+                                "width": "33",
+                                "class": "",
+                                "id": ""
+                            },
+                            "choices": {
+                                "wrzosowe-pole": "Wrzosowe pole",
+                                "dzika-roza": "Dzika róża",
+                                "lesne-runo": "Leśne runo",
+                                "gorska-laka": "Górska łąka",
+                                "soczysta-morela": "Soczysta morela"
+                            },
+                            "default_value": "wrzosowe-pole",
+                            "return_format": "value",
+                            "multiple": 0,
+                            "allow_null": 0,
+                            "allow_in_bindings": 0,
+                            "ui": 0,
+                            "ajax": 0,
+                            "placeholder": "",
+                            "create_options": 0,
+                            "save_options": 0,
+                            "parent_layout": "layout_wn_cta"
+                        },
+                        {
+                            "key": "field_wn_sec_cta_anchor",
+                            "label": "Kotwica (id)",
+                            "name": "anchor",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Do linków typu #zwiedzanie. Bez spacji i polskich znaków.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "33",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "allow_in_bindings": 0,
+                            "placeholder": "np. zwiedzanie",
+                            "prepend": "",
+                            "append": "",
+                            "parent_layout": "layout_wn_cta"
+                        },
+                        {
+                            "key": "field_wn_sec_cta_sygnet",
+                            "label": "Sygnet w tle",
+                            "name": "sygnet",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "Duży, przycięty znak „a” jako dekoracja.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "",
+                            "default_value": 0,
+                            "allow_in_bindings": 0,
+                            "ui": 1,
+                            "ui_on_text": "",
+                            "ui_off_text": "",
+                            "parent_layout": "layout_wn_cta"
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
+                "layout_wn_faq": {
+                    "key": "layout_wn_faq",
+                    "name": "faq",
+                    "label": "Pytania i odpowiedzi",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_wn_sec_faq_tab_content",
+                            "label": "Treść",
+                            "name": "",
+                            "aria-label": "",
+                            "type": "tab",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "placement": "top",
+                            "endpoint": 0,
+                            "selected": 0,
+                            "parent_layout": "layout_wn_faq"
+                        },
+                        {
+                            "key": "field_wn_sec_faq_overline",
+                            "label": "Nadtytuł",
+                            "name": "overline",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "40",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "allow_in_bindings": 0,
+                            "placeholder": "np. Rzemiosło i miejsce",
+                            "prepend": "",
+                            "append": "",
+                            "parent_layout": "layout_wn_faq"
+                        },
+                        {
+                            "key": "field_wn_sec_faq_heading",
+                            "label": "Nagłówek",
+                            "name": "heading",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "60",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "allow_in_bindings": 0,
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": "",
+                            "parent_layout": "layout_wn_faq"
+                        },
+                        {
+                            "key": "field_wn_sec_faq_text",
+                            "label": "Wprowadzenie",
+                            "name": "text",
+                            "aria-label": "",
+                            "type": "textarea",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "allow_in_bindings": 0,
+                            "rows": 3,
+                            "placeholder": "",
+                            "new_lines": "",
+                            "parent_layout": "layout_wn_faq"
+                        },
+                        {
+                            "key": "field_wn_sec_faq_items",
+                            "label": "Pytania",
+                            "name": "items",
+                            "aria-label": "",
+                            "type": "repeater",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "layout": "block",
+                            "pagination": 0,
+                            "min": 0,
+                            "max": 0,
+                            "collapsed": "",
+                            "button_label": "Dodaj pytanie",
+                            "rows_per_page": 20,
+                            "sub_fields": [
+                                {
+                                    "key": "field_wn_sec_faq_items_question",
+                                    "label": "Pytanie",
+                                    "name": "question",
+                                    "aria-label": "",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "maxlength": "",
+                                    "allow_in_bindings": 0,
+                                    "placeholder": "",
+                                    "prepend": "",
+                                    "append": "",
+                                    "parent_repeater": "field_wn_sec_faq_items"
+                                },
+                                {
+                                    "key": "field_wn_sec_faq_items_answer",
+                                    "label": "Odpowiedź",
+                                    "name": "answer",
+                                    "aria-label": "",
+                                    "type": "wysiwyg",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "allow_in_bindings": 0,
+                                    "tabs": "visual",
+                                    "toolbar": "basic",
+                                    "media_upload": 0,
+                                    "delay": 1,
+                                    "parent_repeater": "field_wn_sec_faq_items"
+                                }
+                            ],
+                            "parent_layout": "layout_wn_faq"
+                        },
+                        {
+                            "key": "field_wn_sec_faq_tab_look",
+                            "label": "Wygląd",
+                            "name": "",
+                            "aria-label": "",
+                            "type": "tab",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "placement": "top",
+                            "endpoint": 0,
+                            "selected": 0,
+                            "parent_layout": "layout_wn_faq"
+                        },
+                        {
+                            "key": "field_wn_sec_faq_background",
+                            "label": "Tło sekcji",
+                            "name": "background",
+                            "aria-label": "",
+                            "type": "select",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "34",
+                                "class": "",
+                                "id": ""
+                            },
+                            "choices": {
+                                "mist": "Mgła (jasne)",
+                                "basalt": "Bazalt (ciemne)",
+                                "wine": "Kolor wina – ciemny",
+                                "wine-light": "Kolor wina – jasny"
+                            },
+                            "default_value": "mist",
+                            "return_format": "value",
+                            "multiple": 0,
+                            "allow_null": 0,
+                            "allow_in_bindings": 0,
+                            "ui": 0,
+                            "ajax": 0,
+                            "placeholder": "",
+                            "create_options": 0,
+                            "save_options": 0,
+                            "parent_layout": "layout_wn_faq"
+                        },
+                        {
+                            "key": "field_wn_sec_faq_wine_pair",
+                            "label": "Para kolorów wina",
+                            "name": "wine_pair",
+                            "aria-label": "",
+                            "type": "select",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": [
+                                [
+                                    {
+                                        "field": "field_wn_sec_faq_background",
+                                        "operator": "==",
+                                        "value": "wine"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "field": "field_wn_sec_faq_background",
+                                        "operator": "==",
+                                        "value": "wine-light"
+                                    }
+                                ]
+                            ],
+                            "wrapper": {
+                                "width": "33",
+                                "class": "",
+                                "id": ""
+                            },
+                            "choices": {
+                                "wrzosowe-pole": "Wrzosowe pole",
+                                "dzika-roza": "Dzika róża",
+                                "lesne-runo": "Leśne runo",
+                                "gorska-laka": "Górska łąka",
+                                "soczysta-morela": "Soczysta morela"
+                            },
+                            "default_value": "wrzosowe-pole",
+                            "return_format": "value",
+                            "multiple": 0,
+                            "allow_null": 0,
+                            "allow_in_bindings": 0,
+                            "ui": 0,
+                            "ajax": 0,
+                            "placeholder": "",
+                            "create_options": 0,
+                            "save_options": 0,
+                            "parent_layout": "layout_wn_faq"
+                        },
+                        {
+                            "key": "field_wn_sec_faq_anchor",
+                            "label": "Kotwica (id)",
+                            "name": "anchor",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Do linków typu #zwiedzanie. Bez spacji i polskich znaków.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "33",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "allow_in_bindings": 0,
+                            "placeholder": "np. zwiedzanie",
+                            "prepend": "",
+                            "append": "",
+                            "parent_layout": "layout_wn_faq"
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
+                "layout_wn_map": {
+                    "key": "layout_wn_map",
+                    "name": "map",
+                    "label": "Mapa i dojazd",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_wn_sec_map_tab_content",
+                            "label": "Treść",
+                            "name": "",
+                            "aria-label": "",
+                            "type": "tab",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "placement": "top",
+                            "endpoint": 0,
+                            "selected": 0,
+                            "parent_layout": "layout_wn_map"
+                        },
+                        {
+                            "key": "field_wn_sec_map_overline",
+                            "label": "Nadtytuł",
+                            "name": "overline",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "40",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "allow_in_bindings": 0,
+                            "placeholder": "np. Rzemiosło i miejsce",
+                            "prepend": "",
+                            "append": "",
+                            "parent_layout": "layout_wn_map"
+                        },
+                        {
+                            "key": "field_wn_sec_map_heading",
+                            "label": "Nagłówek",
+                            "name": "heading",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "60",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "allow_in_bindings": 0,
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": "",
+                            "parent_layout": "layout_wn_map"
+                        },
+                        {
+                            "key": "field_wn_sec_map_text",
+                            "label": "Treść",
+                            "name": "text",
+                            "aria-label": "",
+                            "type": "wysiwyg",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "allow_in_bindings": 0,
+                            "tabs": "visual",
+                            "toolbar": "basic",
+                            "media_upload": 0,
+                            "delay": 1,
+                            "parent_layout": "layout_wn_map"
+                        },
+                        {
+                            "key": "field_wn_sec_map_show_contact",
+                            "label": "Pokaż adres, kontakt i godziny z Ustawień winnicy",
+                            "name": "show_contact",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "",
+                            "default_value": 1,
+                            "allow_in_bindings": 0,
+                            "ui": 1,
+                            "ui_on_text": "",
+                            "ui_off_text": "",
+                            "parent_layout": "layout_wn_map"
+                        },
+                        {
+                            "key": "field_wn_sec_map_map_image",
+                            "label": "Statyczna mapa (opcjonalnie)",
+                            "name": "map_image",
+                            "aria-label": "",
+                            "type": "image",
+                            "instructions": "Jeśli dodasz obraz, zamiast mapy OpenStreetMap pokaże się on z linkiem do Map Google. Współrzędne i link ustawiasz w Ustawieniach winnicy → Mapa.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "id",
+                            "library": "all",
+                            "min_width": "",
+                            "min_height": "",
+                            "min_size": "",
+                            "max_width": "",
+                            "max_height": "",
+                            "max_size": "",
+                            "mime_types": "jpg,jpeg,png,webp,avif",
+                            "allow_in_bindings": 0,
+                            "preview_size": "medium",
+                            "parent_layout": "layout_wn_map"
+                        },
+                        {
+                            "key": "field_wn_sec_map_tab_look",
+                            "label": "Wygląd",
+                            "name": "",
+                            "aria-label": "",
+                            "type": "tab",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "placement": "top",
+                            "endpoint": 0,
+                            "selected": 0,
+                            "parent_layout": "layout_wn_map"
+                        },
+                        {
+                            "key": "field_wn_sec_map_background",
+                            "label": "Tło sekcji",
+                            "name": "background",
+                            "aria-label": "",
+                            "type": "select",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "34",
+                                "class": "",
+                                "id": ""
+                            },
+                            "choices": {
+                                "mist": "Mgła (jasne)",
+                                "basalt": "Bazalt (ciemne)",
+                                "wine": "Kolor wina – ciemny",
+                                "wine-light": "Kolor wina – jasny"
+                            },
+                            "default_value": "mist",
+                            "return_format": "value",
+                            "multiple": 0,
+                            "allow_null": 0,
+                            "allow_in_bindings": 0,
+                            "ui": 0,
+                            "ajax": 0,
+                            "placeholder": "",
+                            "create_options": 0,
+                            "save_options": 0,
+                            "parent_layout": "layout_wn_map"
+                        },
+                        {
+                            "key": "field_wn_sec_map_wine_pair",
+                            "label": "Para kolorów wina",
+                            "name": "wine_pair",
+                            "aria-label": "",
+                            "type": "select",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": [
+                                [
+                                    {
+                                        "field": "field_wn_sec_map_background",
+                                        "operator": "==",
+                                        "value": "wine"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "field": "field_wn_sec_map_background",
+                                        "operator": "==",
+                                        "value": "wine-light"
+                                    }
+                                ]
+                            ],
+                            "wrapper": {
+                                "width": "33",
+                                "class": "",
+                                "id": ""
+                            },
+                            "choices": {
+                                "wrzosowe-pole": "Wrzosowe pole",
+                                "dzika-roza": "Dzika róża",
+                                "lesne-runo": "Leśne runo",
+                                "gorska-laka": "Górska łąka",
+                                "soczysta-morela": "Soczysta morela"
+                            },
+                            "default_value": "wrzosowe-pole",
+                            "return_format": "value",
+                            "multiple": 0,
+                            "allow_null": 0,
+                            "allow_in_bindings": 0,
+                            "ui": 0,
+                            "ajax": 0,
+                            "placeholder": "",
+                            "create_options": 0,
+                            "save_options": 0,
+                            "parent_layout": "layout_wn_map"
+                        },
+                        {
+                            "key": "field_wn_sec_map_anchor",
+                            "label": "Kotwica (id)",
+                            "name": "anchor",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Do linków typu #zwiedzanie. Bez spacji i polskich znaków.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "33",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "allow_in_bindings": 0,
+                            "placeholder": "np. zwiedzanie",
+                            "prepend": "",
+                            "append": "",
+                            "parent_layout": "layout_wn_map"
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                }
+            },
+            "min": "",
+            "max": "",
+            "button_label": "Dodaj sekcję"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_template",
+                "operator": "==",
+                "value": "templates/page-builder.php"
+            }
+        ],
+        [
+            {
+                "param": "page_type",
+                "operator": "==",
+                "value": "front_page"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "acf_after_title",
+    "style": "seamless",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [
+        "the_content",
+        "excerpt",
+        "discussion",
+        "comments",
+        "format",
+        "send-trackbacks"
+    ],
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "display_title": "",
+    "modified": 1796678494
+}

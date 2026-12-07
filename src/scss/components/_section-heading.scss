@@ -1,0 +1,78 @@
+// Nagłówek sekcji + wspólne odstępy sekcji.
+.section-heading {
+  max-width: 44rem;
+  margin-bottom: var(--wn-space-l);
+
+  &__title {
+    margin-bottom: 0;
+  }
+
+  &__text {
+    margin-top: var(--wn-space-s);
+    font-size: var(--wn-step-1);
+    font-weight: 300;
+    line-height: 1.5;
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  // W kolumnie obok zdjęcia / listy: zwykły rozmiar tekstu, odstępy jak w prose.
+  &--prose {
+    margin-bottom: var(--wn-space-m);
+
+    .section-heading__text {
+      font-size: var(--wn-step-0);
+      font-weight: 400;
+      line-height: 1.6;
+
+      > * + * {
+        margin-top: 1em;
+      }
+    }
+  }
+}
+
+.button-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  display: inline-block;
+  padding: 0.25rem 0.625rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+  border: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+  border-radius: 999px;
+}
+
+.page-header {
+  padding-block: var(--wn-space-l) var(--wn-space-m);
+
+  &__region {
+    margin-bottom: var(--wn-space-s);
+  }
+
+  &__title {
+    margin-bottom: 0;
+  }
+
+  &__lead {
+    max-width: 40rem;
+    margin-top: var(--wn-space-s);
+  }
+}

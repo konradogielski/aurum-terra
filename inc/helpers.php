@@ -233,3 +233,27 @@ add_filter(
 		return $classes;
 	}
 );
+
+/**
+ * Opis typu wina do kart: „Białe wytrawne”. Taksonomia „kolor-wina” i pole
+ * „sweetness” powstają w kroku 4 (CPT wino) – do tego czasu pusty string.
+ *
+ * @param int $post_id ID wina.
+ */
+function wn_wine_type_label( int $post_id ): string {
+	$parts = array();
+
+	if ( taxonomy_exists( 'kolor-wina' ) ) {
+		$terms = get_the_terms( $post_id, 'kolor-wina' );
+		if ( is_array( $terms ) && $terms ) {
+			$parts[] = $terms[0]->name;
+		}
+	}
+
+	$sweetness = function_exists( 'get_field' ) ? (string) get_field( 'sweetness', $post_id ) : '';
+	if ( '' !== $sweetness ) {
+		$parts[] = mb_strtolower( $sweetness );
+	}
+
+	return implode( ' ', $parts );
+}

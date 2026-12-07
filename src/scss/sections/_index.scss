@@ -1,1 +1,5 @@
-// Style layoutów Flexible Content (krok 3) – jeden plik na sekcję.
+// Style layoutów Flexible Content.
+@forward "hero";
+@forward "facts";
+@forward "content";
+@forward "lists";
