@@ -1,0 +1,49 @@
+// =============================================================================
+// Bootstrap 5 – tylko reboot, grid (z kontenerami) i utilities.
+// Bootstrap używa @import, dlatego jest w osobnym pliku.
+// =============================================================================
+@use "sass:map";
+@use "tokens" as t;
+
+// --- Nadpisania zmiennych Bootstrapa ------------------------------------------
+$font-family-sans-serif: t.$font-text;
+$font-family-base: t.$font-text;
+$font-weight-base: 400;
+$line-height-base: 1.6;
+$headings-font-family: t.$font-headline;
+$headings-font-weight: 300;
+$headings-line-height: 1.1;
+$headings-margin-bottom: 0.5em;
+$body-bg: t.$mist;
+$body-color: t.$basalt;
+$link-color: t.$basalt;
+$link-decoration: underline;
+$border-radius: t.$radius;
+$border-radius-lg: t.$radius-lg;
+$enable-smooth-scroll: false;
+$enable-rfs: false;
+$enable-negative-margins: true;
+
+// --- Wymagane --------------------------------------------------------------
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/variables-dark";
+@import "bootstrap/scss/maps";
+@import "bootstrap/scss/mixins";
+@import "bootstrap/scss/utilities";
+
+// Bez utility kolorów, cieni i rozmiarów fontu Bootstrapa – kolory i skala są z tokenów marki.
+$utilities: map.remove(
+  $utilities,
+  "shadow", "focus-ring", "border-color", "subtle-border-color", "border-opacity",
+  "color", "text-opacity", "text-color", "background-color", "bg-opacity",
+  "subtle-background-color", "gradient", "link-opacity", "link-offset",
+  "link-underline", "link-underline-opacity", "font-family", "font-size"
+);
+
+// --- Wybrane części ----------------------------------------------------------
+@import "bootstrap/scss/root";
+@import "bootstrap/scss/reboot";
+@import "bootstrap/scss/containers";
+@import "bootstrap/scss/grid";
+@import "bootstrap/scss/utilities/api";

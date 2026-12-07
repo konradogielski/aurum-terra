@@ -1,0 +1,9 @@
+# Zależności i wynik builda (budowane przed wdrożeniem – patrz README)
+node_modules/
+dist/
+
+# System / edytory
+.DS_Store
+.idea/
+.vscode/
+*.log

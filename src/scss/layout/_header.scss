@@ -1,0 +1,36 @@
+// Wersja bazowa – pełny header (przezroczysty nad hero, menu mobilne) w kroku 2.
+.site-header {
+  position: relative;
+  z-index: var(--wn-z-header);
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--wn-space-m);
+    min-height: var(--wn-header-h);
+  }
+
+  &__brand {
+    display: inline-flex;
+    color: inherit;
+  }
+
+  &__logo {
+    width: auto;
+    height: 2.5rem;
+  }
+}
+
+.site-nav__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--wn-space-m);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  a {
+    text-decoration: none;
+  }
+}

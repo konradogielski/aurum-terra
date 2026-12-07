@@ -1,0 +1,22 @@
+// Wersja bazowa – pełna stopka z danymi z opcji w kroku 2.
+.site-footer {
+  padding-block: var(--wn-space-l);
+
+  &__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--wn-space-m);
+  }
+
+  &__logo {
+    width: auto;
+    height: 3rem;
+  }
+
+  &__copy {
+    margin: 0;
+    font-size: var(--wn-step--1);
+  }
+}

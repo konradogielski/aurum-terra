@@ -1,0 +1,84 @@
+// =============================================================================
+// Typografia. Hierarchię budują rozmiar i rola, nie grubość (300/400).
+// =============================================================================
+h1, .h1,
+h2, .h2,
+h3, .h3,
+h4, .h4,
+h5, .h5,
+h6, .h6 {
+  font-family: var(--wn-font-headline);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+h1, .h1 { font-size: var(--wn-step-5); }
+h2, .h2 { font-size: var(--wn-step-4); }
+h3, .h3 { font-size: var(--wn-step-3); line-height: 1.15; }
+h4, .h4 { font-size: var(--wn-step-2); line-height: 1.2; font-weight: 400; }
+h5, .h5 { font-size: var(--wn-step-1); line-height: 1.3; font-weight: 400; }
+h6, .h6 { font-size: var(--wn-step-0); line-height: 1.4; font-weight: 400; }
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color var(--wn-duration) var(--wn-ease);
+
+  &:hover {
+    color: inherit;
+    text-decoration-color: transparent;
+  }
+}
+
+// Mała etykieta nad nagłówkiem (np. pas regionu).
+.overline {
+  display: block;
+  margin-bottom: var(--wn-space-s);
+  font-family: var(--wn-font-text);
+  font-size: var(--wn-step--1);
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.lead {
+  font-size: var(--wn-step-1);
+  font-weight: 300;
+  line-height: 1.5;
+}
+
+.small,
+small {
+  font-size: var(--wn-step--1);
+}
+
+// Treść z edytora (WYSIWYG, wpisy).
+.prose {
+  max-width: 68ch;
+
+  > * + * {
+    margin-top: 1em;
+  }
+
+  > :is(h2, h3, h4) {
+    margin-top: 1.6em;
+  }
+
+  p,
+  ul,
+  ol {
+    margin-bottom: 0;
+  }
+
+  img {
+    border-radius: var(--wn-radius);
+  }
+}

@@ -1,0 +1,14 @@
+// Subtelne wejście elementów [data-reveal]. Klasę .has-reveal dodaje JS
+// tylko przy prefers-reduced-motion: no-preference – bez JS wszystko widoczne.
+@media (prefers-reduced-motion: no-preference) {
+  .has-reveal [data-reveal]:not(.is-visible) {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+
+  .has-reveal [data-reveal] {
+    transition:
+      opacity 700ms var(--wn-ease),
+      transform 700ms var(--wn-ease);
+  }
+}

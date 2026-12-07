@@ -1,0 +1,34 @@
+// =============================================================================
+// Powierzchnie (warianty tła sekcji): mgła / bazalt / para kolorów wina.
+// Para wina pochodzi z inline style (wn_wine_colors()), CSS zna tylko zmienne.
+// =============================================================================
+.surface--mist {
+  background-color: var(--wn-mist);
+  color: var(--wn-basalt);
+}
+
+.surface--basalt {
+  --button-bg: var(--wn-mist);
+  --button-fg: var(--wn-basalt);
+
+  background-color: var(--wn-basalt);
+  color: var(--wn-mist);
+}
+
+.surface--wine {
+  --button-bg: var(--wine-on-dark);
+  --button-fg: var(--wine-dark);
+
+  background-color: var(--wine-dark);
+  color: var(--wine-on-dark);
+}
+
+.surface--wine-light {
+  background-color: var(--wine-light);
+  color: var(--wn-basalt);
+}
+
+// Akcent w kolorze wina na jasnym tle (np. nazwa wina, linia, ikona).
+.text-wine {
+  color: var(--wine-ink);
+}

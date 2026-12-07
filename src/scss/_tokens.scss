@@ -1,0 +1,86 @@
+// =============================================================================
+// Tokeny marki Aurum Terra (księga marki „Brand Essentials”).
+// Kolor rozróżnia wina – nie ma koloru firmowego. Baza: mgła + bazalt.
+// =============================================================================
+@use "sass:map";
+
+// --- Baza --------------------------------------------------------------------
+$mist: #F5F0E6;   // Poranna mgła – tło strony
+$basalt: #1C1826; // Ciemny bazalt – tekst, ciemne sekcje, stopka
+$white: #FFFFFF;  // tylko karty / pola formularza
+
+// --- Pary kolorów win --------------------------------------------------------
+// on-dark: kolor tekstu na tle `dark`; ink: kolor, którym para może pisać na mgle.
+// Górska łąka i morela nie przechodzą WCAG AA z jasnym tekstem (≈3:1),
+// więc tekst na nich i ich „atrament” to bazalt (5,6:1). Szczegóły: README.
+// Klucze muszą zgadzać się z wn_wine_pairs() w inc/helpers.php.
+$wine-pairs: (
+  "wrzosowe-pole":   (dark: #351636, light: #C196C5, on-dark: $mist,   ink: #351636),
+  "dzika-roza":      (dark: #301220, light: #D88A9E, on-dark: $mist,   ink: #301220),
+  "lesne-runo":      (dark: #072B27, light: #BACD95, on-dark: $mist,   ink: #072B27),
+  "gorska-laka":     (dark: #9F952E, light: #FAF7D0, on-dark: $basalt, ink: $basalt),
+  "soczysta-morela": (dark: #D97A4A, light: #FCE6D6, on-dark: $basalt, ink: $basalt),
+);
+
+// --- Typografia --------------------------------------------------------------
+$font-headline: "Stack Sans Headline", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+$font-text: "Inter Tight", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+// --- Kształt -----------------------------------------------------------------
+$radius: 2px;
+$radius-lg: 4px;
+
+:root {
+  // Baza
+  --wn-mist: #{$mist};
+  --wn-basalt: #{$basalt};
+  --wn-white: #{$white};
+
+  // Pary win: --wn-{para}-{dark|light|on-dark|ink}
+  @each $name, $pair in $wine-pairs {
+    @each $role, $value in $pair {
+      --wn-#{$name}-#{$role}: #{$value};
+    }
+  }
+
+  // Aktywna para (nadpisywana inline przez wn_wine_colors()). Domyślnie neutralna.
+  --wine-dark: var(--wn-basalt);
+  --wine-light: var(--wn-mist);
+  --wine-on-dark: var(--wn-mist);
+  --wine-ink: var(--wn-basalt);
+
+  // Fonty
+  --wn-font-headline: #{$font-headline};
+  --wn-font-text: #{$font-text};
+
+  // Skala typograficzna (fluid, 360px → 1440px)
+  --wn-step--1: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+  --wn-step-0: clamp(1rem, 0.96rem + 0.19vw, 1.125rem);
+  --wn-step-1: clamp(1.1875rem, 1.1rem + 0.42vw, 1.5rem);
+  --wn-step-2: clamp(1.5rem, 1.33rem + 0.74vw, 2rem);
+  --wn-step-3: clamp(1.875rem, 1.56rem + 1.39vw, 2.75rem);
+  --wn-step-4: clamp(2.25rem, 1.75rem + 2.22vw, 3.75rem);
+  --wn-step-5: clamp(2.75rem, 2rem + 3.33vw, 5rem);
+
+  // Odstępy
+  --wn-space-xs: 0.5rem;
+  --wn-space-s: 1rem;
+  --wn-space-m: clamp(1.5rem, 1.25rem + 1.1vw, 2.25rem);
+  --wn-space-l: clamp(2.5rem, 2rem + 2.2vw, 4rem);
+  --wn-space-section: clamp(4rem, 2.9rem + 4.9vw, 8rem);
+
+  // Kształt i ruch
+  --wn-radius: #{$radius};
+  --wn-radius-lg: #{$radius-lg};
+  --wn-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --wn-duration: 240ms;
+
+  // Header
+  --wn-header-h: 4.5rem;
+
+  // Warstwy. Bramka wieku celowo poniżej typowych banerów cookies (z-index ~99999),
+  // żeby nie zasłaniała zgody na cookies.
+  --wn-z-header: 100;
+  --wn-z-nav: 200;
+  --wn-z-age-gate: 9000;
+}

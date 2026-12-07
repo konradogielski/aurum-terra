@@ -1,0 +1,12 @@
+// =============================================================================
+// Motyw Winnica – punkt wejścia SCSS → dist/main.css
+// =============================================================================
+@use "tokens";
+@use "vendor-bootstrap";
+@use "fonts";
+@use "base";
+@use "typography";
+@use "buttons";
+@use "layout";
+@use "components";
+@use "sections";
