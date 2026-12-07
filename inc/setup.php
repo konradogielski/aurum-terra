@@ -18,6 +18,7 @@ function wn_setup(): void {
 	add_theme_support( 'title-tag' );
 	add_theme_support( 'post-thumbnails' );
 	add_theme_support( 'responsive-embeds' );
+	add_post_type_support( 'page', 'excerpt' ); // Wstęp pod tytułem strony.
 	add_theme_support(
 		'html5',
 		array( 'search-form', 'gallery', 'caption', 'style', 'script', 'navigation-widgets' )

@@ -103,3 +103,11 @@
     transform: translateX(0.25rem);
   }
 }
+
+// Brak zdjęcia butelki: sygnet w ciemnym kolorze wina.
+.wine-card__sygnet {
+  width: 55%;
+  height: auto;
+  color: var(--wine-dark);
+  opacity: 0.85;
+}

@@ -257,3 +257,88 @@ function wn_wine_type_label( int $post_id ): string {
 
 	return implode( ' ', $parts );
 }
+
+/**
+ * Wszystkie dane wina w jednej tablicy (pola ACF + typ).
+ *
+ * @param int $post_id ID wina.
+ * @return array<string,mixed>
+ */
+function wn_wine( int $post_id ): array {
+	$fields = function_exists( 'get_fields' ) ? (array) get_fields( $post_id ) : array();
+
+	$wine = array_merge(
+		array(
+			'pair'        => null,
+			'sweetness'   => '',
+			'grapes'      => '',
+			'vintage'     => '',
+			'alcohol'     => '',
+			'volume'      => '',
+			'lot'         => '',
+			'description' => '',
+			'pairings'    => array(),
+			'serve_from'  => '',
+			'serve_to'    => '',
+			'energy'      => '',
+			'allergens'   => '',
+			'ingredients' => '',
+			'label_image' => 0,
+		),
+		$fields
+	);
+
+	$wine['notes'] = array_values( array_filter( array( $fields['note_1'] ?? '', $fields['note_2'] ?? '', $fields['note_3'] ?? '' ) ) );
+	$wine['type']  = wn_wine_type_label( $post_id );
+	$wine['serve'] = wn_temperature_range( $wine['serve_from'], $wine['serve_to'] );
+	$wine['meta']  = array_values(
+		array_filter(
+			array(
+				$wine['vintage'] ? sprintf( /* translators: %s: rok */ __( 'Rocznik %s', 'winnica' ), $wine['vintage'] ) : '',
+				$wine['volume'],
+				'' !== (string) $wine['alcohol'] ? sprintf( /* translators: %s: procent */ __( 'alk. %s%% obj.', 'winnica' ), wn_number( $wine['alcohol'] ) ) : '',
+			)
+		)
+	);
+
+	return $wine;
+}
+
+/**
+ * Liczba w polskim zapisie (przecinek dziesiętny, bez zbędnych zer).
+ *
+ * @param mixed $value Liczba.
+ */
+function wn_number( mixed $value ): string {
+	return str_replace( '.', ',', rtrim( rtrim( number_format( (float) $value, 1, '.', '' ), '0' ), '.' ) );
+}
+
+/**
+ * Zakres temperatur: „8–10°C”.
+ *
+ * @param mixed $from Od.
+ * @param mixed $to   Do.
+ */
+function wn_temperature_range( mixed $from, mixed $to ): string {
+	if ( '' === (string) $from && '' === (string) $to ) {
+		return '';
+	}
+
+	$range = '' !== (string) $from && '' !== (string) $to && (float) $from !== (float) $to
+		? wn_number( $from ) . '–' . wn_number( $to )
+		: wn_number( '' !== (string) $from ? $from : $to );
+
+	return $range . '°C';
+}
+
+/**
+ * Znacznik czasu z daty ACF („Y-m-d H:i:s” w strefie czasowej strony).
+ *
+ * @param string $datetime Data z pola ACF.
+ * @return int|false
+ */
+function wn_local_timestamp( string $datetime ): int|false {
+	$date = $datetime ? DateTimeImmutable::createFromFormat( 'Y-m-d H:i:s', $datetime, wp_timezone() ) : false;
+
+	return $date ? $date->getTimestamp() : false;
+}

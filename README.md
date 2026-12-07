@@ -126,3 +126,26 @@ Każda sekcja to osobny plik w `template-parts/sections/{layout}.php`, a pętla 
 Każda sekcja ma te same pola wyglądu: **tło** (mgła / bazalt / kolor wina ciemny / kolor wina jasny), **parę kolorów wina** (przy tłach „wina”), **kotwicę** i opcjonalnie **sygnet w tle**.
 Jeśli strona nie zaczyna się od hero, nad sekcjami pojawia się nagłówek z tytułem strony jako H1.
 Nowy layout wymaga trzech rzeczy: layoutu w ACF, pliku `template-parts/sections/{nazwa}.php` i stylów w `src/scss/sections/`.
+
+## Wina, wydarzenia, aktualności
+
+- **CPT `wino`** (`/wina/`): pola w `acf-json/group_wn_wine.json`: para kolorów, słodkość, szczepy, rocznik, alkohol, pojemność, numer partii, opis, 3 hasła smakowe, „Idealne do” (ikona + tekst), temperatura podania, energia, alergeny, składniki.
+  Typ (białe/czerwone/różowe/musujące) to taksonomia `kolor-wina`.
+- **Archiwum** `/wina/` ma filtr `?kolor=biale`. Bez JS filtruje serwer, z JS strona filtruje się bez przeładowania (`wine-filter.js`), a liczbę wyników ogłasza `aria-live`.
+- **Strona wina** jest w kolorach pary. Sekcja `#skladniki` to cel kodu QR z etykiety: adres wina + `#skladniki`.
+- Pole „Powiązany produkt” jest przygotowane pod WooCommerce i ukryte, dopóki WooCommerce nie jest aktywny.
+- **CPT `wydarzenie`** (`/wydarzenia/`): na archiwum widać tylko nadchodzące wydarzenia, sortowane po dacie początku.
+- **Wpisy** w panelu nazywają się „Aktualności” (`home.php`, `single.php`).
+
+## Treści demo
+
+**Narzędzia → Treści demo → „Dodaj treści demo”** (wymaga ACF PRO i włączonego motywu). Import dodaje:
+
+- 5 win z danymi przepisanymi z etykiet. Przy Frankovce jest `[do uzupełnienia]`, bo jej etykieta jest w przygotowaniu.
+- strony Strona główna, O winnicy, Zwiedzanie i degustacje, Kontakt i Aktualności, z szablonem „Strona z sekcji” i sekcjami. Teksty spoza etykiet mają oznaczenie `[do uzupełnienia]`.
+- stronę główną i stronę aktualności w ustawieniach czytania oraz trzy menu przypisane do lokalizacji.
+- domyślne wartości „Ustawień winnicy”, na przykład adres i producenta.
+
+Istniejące elementy (ten sam adres, przypisane menu, wypełnione pola) są pomijane, więc import można uruchomić ponownie.
+„Usuń treści demo” kasuje wyłącznie to, co dodał import.
+Z WP-CLI: `wp eval 'print_r( wn_demo_run() );'`.

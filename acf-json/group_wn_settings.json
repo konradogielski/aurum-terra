@@ -681,6 +681,66 @@
             "default_value": ""
         },
         {
+            "key": "field_wn_opt_tab_archives",
+            "label": "Wina i wydarzenia",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_wn_opt_wines_intro",
+            "label": "Wstęp na stronie „Nasze wina”",
+            "name": "wines_intro",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "rows": 3,
+            "placeholder": "",
+            "new_lines": "",
+            "default_value": ""
+        },
+        {
+            "key": "field_wn_opt_events_intro",
+            "label": "Wstęp na stronie „Wydarzenia”",
+            "name": "events_intro",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "rows": 2,
+            "placeholder": "",
+            "new_lines": "",
+            "default_value": ""
+        },
+        {
             "key": "field_wn_opt_tab_age_gate",
             "label": "Bramka wieku",
             "name": "",
@@ -799,5 +859,5 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1796677728
+    "modified": 1796679005
 }

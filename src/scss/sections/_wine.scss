@@ -1,0 +1,193 @@
+// =============================================================================
+// Strona wina i archiwum „Nasze wina”.
+// =============================================================================
+@use "../tokens" as t;
+
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: var(--wn-space-m);
+  font-size: var(--wn-step--1);
+
+  a {
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  }
+
+  [aria-current] {
+    opacity: 0.7;
+  }
+}
+
+.wine-hero {
+  padding-block: var(--wn-space-m) var(--wn-space-section);
+
+  &__media {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 5;
+    padding: var(--wn-space-l);
+    overflow: hidden;
+    border-radius: var(--wn-radius-lg);
+    background-color: var(--wine-light);
+  }
+
+  &__sygnet {
+    position: absolute;
+    width: 115%;
+    height: auto;
+    left: 10%;
+    bottom: -12%;
+    color: var(--wine-dark);
+    opacity: 0.9;
+  }
+
+  &__bottle {
+    position: relative;
+    width: auto;
+    max-height: 100%;
+    object-fit: contain;
+  }
+
+  &__title {
+    margin-bottom: var(--wn-space-s);
+  }
+
+  &__meta {
+    font-size: var(--wn-step--1);
+    letter-spacing: 0.08em;
+    opacity: 0.8;
+  }
+
+  &__notes {
+    padding-block: 0.75rem;
+    margin-block: var(--wn-space-m);
+    border-block: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+    font-family: var(--wn-font-headline);
+    font-size: var(--wn-step-1);
+    text-align: center;
+  }
+
+  &__serve {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: var(--wn-space-m);
+    font-size: 0.9375rem;
+  }
+}
+
+.wine-details__heading {
+  margin-bottom: var(--wn-space-m);
+  font-family: var(--wn-font-text);
+  font-size: var(--wn-step--1);
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.pairings {
+  display: grid;
+  gap: var(--wn-space-s);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: var(--wn-step-1);
+    font-weight: 300;
+  }
+
+  &__icon {
+    width: 2rem;
+    height: 2rem;
+  }
+}
+
+.params {
+  margin: 0;
+  border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+
+  &__row {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--wn-space-s);
+    padding-block: 0.75rem;
+    border-bottom: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  }
+
+  dt {
+    font-weight: 400;
+    opacity: 0.8;
+  }
+
+  dd {
+    margin: 0;
+    text-align: right;
+  }
+}
+
+.wine-ingredients {
+  border-bottom: 1px solid color-mix(in srgb, var(--wn-basalt) 12%, transparent);
+
+  &__energy strong {
+    font-weight: 400;
+  }
+
+  &__allergens {
+    font-weight: 400;
+  }
+
+  &__label {
+    margin: var(--wn-space-m) 0 0;
+
+    img {
+      border-radius: var(--wn-radius);
+    }
+  }
+}
+
+// --- Filtr kolorów -------------------------------------------------------------
+.wine-filter {
+  margin-bottom: var(--wn-space-l);
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.5rem 1.125rem;
+    border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+    border-radius: 999px;
+    text-decoration: none;
+    transition:
+      background-color var(--wn-duration) var(--wn-ease),
+      color var(--wn-duration) var(--wn-ease);
+
+    &:hover {
+      border-color: currentColor;
+    }
+
+    &[aria-current="true"] {
+      background-color: var(--wn-basalt);
+      border-color: var(--wn-basalt);
+      color: var(--wn-mist);
+    }
+  }
+}
+
+.wines__grid > [hidden] {
+  display: none;
+}

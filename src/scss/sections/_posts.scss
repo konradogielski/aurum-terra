@@ -1,0 +1,144 @@
+// Aktualności, wydarzenia, artykuł, 404.
+@use "../tokens" as t;
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: var(--wn-space-l) var(--wn-space-m);
+}
+
+.post-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--wn-space-s);
+
+  &__image {
+    width: 100%;
+    height: auto;
+    border-radius: var(--wn-radius);
+  }
+
+  &__date {
+    margin: 0;
+    font-size: var(--wn-step--1);
+    letter-spacing: 0.08em;
+    opacity: 0.75;
+  }
+
+  &__title {
+    margin: 0.25rem 0 0.5rem;
+    font-size: var(--wn-step-2);
+  }
+
+  &__link {
+    text-decoration: none;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  &__excerpt {
+    margin: 0;
+  }
+}
+
+.event-list {
+  border-top: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+}
+
+.event-card {
+  position: relative;
+  display: flex;
+  gap: var(--wn-space-m);
+  padding-block: var(--wn-space-m);
+  border-bottom: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+
+  &__date {
+    flex: 0 0 6rem;
+    margin: 0;
+  }
+
+  &__day {
+    display: block;
+    font-family: var(--wn-font-headline);
+    font-size: var(--wn-step-4);
+    font-weight: 300;
+    line-height: 1;
+  }
+
+  &__month {
+    font-size: var(--wn-step--1);
+    letter-spacing: 0.08em;
+  }
+
+  &__title {
+    margin: 0 0 0.5rem;
+    font-size: var(--wn-step-2);
+  }
+
+  &__meta {
+    margin: 0;
+    font-size: var(--wn-step--1);
+    opacity: 0.8;
+  }
+
+  &__excerpt {
+    margin: 0.5rem 0 0;
+  }
+}
+
+.article__image {
+  width: 100%;
+  height: auto;
+  border-radius: var(--wn-radius);
+}
+
+.article__back {
+  margin-top: var(--wn-space-l);
+}
+
+.article__event-meta {
+  margin-top: var(--wn-space-m);
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: var(--wn-space-l);
+
+  .page-numbers {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding: 0 0.75rem;
+    border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+    border-radius: var(--wn-radius);
+    text-decoration: none;
+
+    &.current {
+      background: var(--wn-basalt);
+      color: var(--wn-mist);
+    }
+  }
+}
+
+.section--content,
+.section--list,
+.section--wine-archive {
+  padding-top: var(--wn-space-m);
+}
+
+.section--404 {
+  min-height: 60svh;
+}
