@@ -97,3 +97,17 @@ function wn_option_rows( string $name ): array {
 
 	return is_array( $rows ) ? $rows : array();
 }
+
+add_filter( 'use_block_editor_for_post_type', 'wn_classic_editor_for_pages', 10, 2 );
+
+/**
+ * Strony edytuje się w klasycznym ekranie – ich treść to sekcje ACF.
+ * Edytor blokowy zostaje dla Aktualności i Wydarzeń (tekst ze zdjęciami).
+ * Wina nie mają pola treści, więc i tak mają klasyczny ekran.
+ *
+ * @param bool   $use_block_editor Czy użyć edytora blokowego.
+ * @param string $post_type        Typ treści.
+ */
+function wn_classic_editor_for_pages( bool $use_block_editor, string $post_type ): bool {
+	return 'page' === $post_type ? false : $use_block_editor;
+}
