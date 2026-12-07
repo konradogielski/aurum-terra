@@ -31,7 +31,7 @@ function wn_register_content_types(): void {
 				'archives'           => __( 'Nasze wina', 'winnica' ),
 			),
 			'public'        => true,
-			'has_archive'   => 'wina',
+			'has_archive'   => false, // Lista win = strona „Nasze wina” (templates/nasze-wina.php).
 			'rewrite'       => array(
 				'slug'       => 'wina',
 				'with_front' => false,
@@ -120,6 +120,46 @@ function wn_ensure_wine_color_terms(): void {
 add_action( 'after_switch_theme', 'wn_activate_theme' );
 
 /**
+ * Wersja reguł adresów motywu. Zmiana = jednorazowe odświeżenie permalinków
+ * (bez ręcznego zapisywania Ustawień → Bezpośrednie odnośniki).
+ */
+const WN_REWRITE_VERSION = '2';
+
+add_action(
+	'init',
+	static function (): void {
+		if ( get_option( 'wn_rewrite_version' ) !== WN_REWRITE_VERSION ) {
+			flush_rewrite_rules();
+			update_option( 'wn_rewrite_version', WN_REWRITE_VERSION );
+		}
+	},
+	99
+);
+
+/**
+ * Adres strony „Nasze wina” (pierwsza strona z szablonem „Nasze wina”).
+ */
+function wn_wines_url(): string {
+	static $url = null;
+
+	if ( null === $url ) {
+		$pages = get_posts(
+			array(
+				'post_type'      => 'page',
+				'post_status'    => 'publish',
+				'posts_per_page' => 1,
+				'meta_key'       => '_wp_page_template', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+				'meta_value'     => 'templates/nasze-wina.php', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
+				'fields'         => 'ids',
+			)
+		);
+		$url   = $pages ? (string) get_permalink( $pages[0] ) : home_url( '/' );
+	}
+
+	return $url;
+}
+
+/**
  * Aktywacja motywu: CPT, terminy, odświeżenie permalinków.
  */
 function wn_activate_theme(): void {
@@ -131,7 +171,6 @@ function wn_activate_theme(): void {
 add_action( 'pre_get_posts', 'wn_archive_queries' );
 
 /**
- * Archiwum win: wszystkie wina w kolejności z panelu.
  * Archiwum wydarzeń: tylko nadchodzące, od najbliższego.
  *
  * @param WP_Query $query Zapytanie.
@@ -139,17 +178,6 @@ add_action( 'pre_get_posts', 'wn_archive_queries' );
 function wn_archive_queries( WP_Query $query ): void {
 	if ( is_admin() || ! $query->is_main_query() ) {
 		return;
-	}
-
-	if ( $query->is_post_type_archive( 'wino' ) ) {
-		$query->set( 'posts_per_page', -1 );
-		$query->set(
-			'orderby',
-			array(
-				'menu_order' => 'ASC',
-				'title'      => 'ASC',
-			)
-		);
 	}
 
 	if ( $query->is_post_type_archive( 'wydarzenie' ) ) {

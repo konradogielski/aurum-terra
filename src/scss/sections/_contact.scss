@@ -1,0 +1,53 @@
+// Szablon Kontakt: formularz + dane kontaktowe.
+.section--contact {
+  padding-top: var(--wn-space-l);
+}
+
+.contact-form {
+  position: relative;
+  padding: clamp(1.5rem, 1rem + 2.5vw, 3rem);
+  background: var(--wn-white);
+  border-radius: var(--wn-radius-lg);
+
+  &__title {
+    margin-bottom: var(--wn-space-m);
+  }
+
+  &__text {
+    margin: calc(var(--wn-space-m) * -0.5) 0 var(--wn-space-m);
+    opacity: 0.8;
+  }
+}
+
+.contact-details {
+  &__title {
+    margin-bottom: var(--wn-space-m);
+  }
+
+  &__subtitle {
+    margin: var(--wn-space-l) 0 var(--wn-space-s);
+    font-size: var(--wn-step-1);
+  }
+
+  &__social {
+    margin-top: var(--wn-space-m);
+  }
+}
+
+.contact-details .contact-list {
+  gap: var(--wn-space-s);
+
+  li {
+    align-items: flex-start;
+  }
+
+  .icon {
+    flex: none;
+    margin-top: 0.2rem;
+  }
+
+  address {
+    margin: 0;
+    font-style: normal;
+  }
+}

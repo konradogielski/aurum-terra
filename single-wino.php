@@ -41,7 +41,7 @@ while ( have_posts() ) :
 		<section class="wine-hero" aria-labelledby="wine-title">
 			<div class="container">
 				<nav class="breadcrumbs" aria-label="<?php esc_attr_e( 'Okruszki', 'winnica' ); ?>">
-					<a href="<?php echo esc_url( get_post_type_archive_link( 'wino' ) ); ?>"><?php esc_html_e( 'Nasze wina', 'winnica' ); ?></a>
+					<a href="<?php echo esc_url( wn_wines_url() ); ?>"><?php esc_html_e( 'Nasze wina', 'winnica' ); ?></a>
 					<span aria-hidden="true">/</span>
 					<span aria-current="page"><?php the_title(); ?></span>
 				</nav>

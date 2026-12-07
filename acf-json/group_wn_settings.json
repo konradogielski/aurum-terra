@@ -682,7 +682,7 @@
         },
         {
             "key": "field_wn_opt_tab_archives",
-            "label": "Wina i wydarzenia",
+            "label": "Wydarzenia",
             "name": "",
             "aria-label": "",
             "type": "tab",
@@ -697,27 +697,6 @@
             "placement": "top",
             "endpoint": 0,
             "selected": 0
-        },
-        {
-            "key": "field_wn_opt_wines_intro",
-            "label": "Wstęp na stronie „Nasze wina”",
-            "name": "wines_intro",
-            "aria-label": "",
-            "type": "textarea",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "maxlength": "",
-            "allow_in_bindings": 0,
-            "rows": 3,
-            "placeholder": "",
-            "new_lines": "",
-            "default_value": ""
         },
         {
             "key": "field_wn_opt_events_intro",
@@ -739,6 +718,71 @@
             "placeholder": "",
             "new_lines": "",
             "default_value": ""
+        },
+        {
+            "key": "field_wn_opt_tab_seo",
+            "label": "SEO i udostępnianie",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_wn_opt_seo_description",
+            "label": "Opis strony w wynikach wyszukiwania",
+            "name": "seo_description",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Ok. 150 znaków. Używany na stronie głównej i tam, gdzie strona nie ma własnego wstępu.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "rows": 2,
+            "placeholder": "",
+            "new_lines": "",
+            "default_value": ""
+        },
+        {
+            "key": "field_wn_opt_og_image",
+            "label": "Obraz do udostępniania (Facebook, komunikatory)",
+            "name": "og_image",
+            "aria-label": "",
+            "type": "image",
+            "instructions": "1200 × 630 px. Używany, gdy strona nie ma własnego zdjęcia.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "id",
+            "library": "all",
+            "min_width": "",
+            "min_height": "",
+            "min_size": "",
+            "max_width": "",
+            "max_height": "",
+            "max_size": "",
+            "mime_types": "jpg,jpeg,png,webp",
+            "allow_in_bindings": 0,
+            "preview_size": "medium"
         },
         {
             "key": "field_wn_opt_tab_age_gate",
@@ -859,5 +903,5 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1796679005
+    "modified": 1796680193
 }

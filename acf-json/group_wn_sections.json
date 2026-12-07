@@ -3335,6 +3335,20 @@
         ],
         [
             {
+                "param": "page_template",
+                "operator": "==",
+                "value": "templates/nasze-wina.php"
+            }
+        ],
+        [
+            {
+                "param": "page_template",
+                "operator": "==",
+                "value": "templates/kontakt.php"
+            }
+        ],
+        [
+            {
                 "param": "page_type",
                 "operator": "==",
                 "value": "front_page"
@@ -3348,7 +3362,6 @@
     "instruction_placement": "label",
     "hide_on_screen": [
         "the_content",
-        "excerpt",
         "discussion",
         "comments",
         "format",
@@ -3358,5 +3371,5 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1796678494
+    "modified": 1796680219
 }

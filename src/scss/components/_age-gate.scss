@@ -1,0 +1,81 @@
+// =============================================================================
+// Bramka wieku 18+. Poniżej banerów cookies (z-index), bez <dialog>/inert.
+// =============================================================================
+.age-gate {
+  position: fixed;
+  inset: 0;
+  z-index: var(--wn-z-age-gate);
+  display: grid;
+  grid-template-columns: minmax(0, 32rem);
+  place-content: center;
+  align-items: center;
+  padding: var(--wn-space-s);
+  overflow-y: auto;
+  background: color-mix(in srgb, var(--wn-basalt) 92%, transparent);
+  backdrop-filter: blur(6px);
+
+  &[hidden] {
+    display: none;
+  }
+
+  &__dialog {
+    padding: clamp(2rem, 1.5rem + 3vw, 3.5rem) clamp(1.5rem, 1rem + 3vw, 3rem);
+    text-align: center;
+    border: 1px solid color-mix(in srgb, var(--wn-mist) 20%, transparent);
+    border-radius: var(--wn-radius-lg);
+
+    &:focus {
+      outline: none;
+    }
+  }
+
+  &__logo {
+    width: 6.5rem;
+    height: auto;
+    margin: 0 auto var(--wn-space-m);
+  }
+
+  &__title {
+    margin-bottom: var(--wn-space-s);
+    font-size: var(--wn-step-3);
+    overflow-wrap: break-word;
+  }
+
+  &__text {
+    margin-bottom: var(--wn-space-m);
+    opacity: 0.85;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--wn-space-s);
+
+    .button {
+      flex: 1 1 10rem;
+      max-width: 14rem;
+    }
+  }
+
+  &__denied {
+    margin: var(--wn-space-m) 0 0;
+    font-weight: 500;
+  }
+
+  &__note {
+    margin: var(--wn-space-m) 0 0;
+    font-size: var(--wn-step--1);
+    opacity: 0.7;
+
+    a {
+      color: inherit;
+    }
+  }
+}
+
+// Blokada przewijania strony pod oknem.
+.is-age-gate-open,
+.is-age-gate-open body {
+  overflow: hidden;
+}

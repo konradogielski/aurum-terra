@@ -1,0 +1,143 @@
+// =============================================================================
+// Formularze (Contact Form 7). Pola na mgle, obramowanie w kolorze tekstu.
+// =============================================================================
+.wpcf7 {
+  --field-border: color-mix(in srgb, currentColor 35%, transparent);
+
+  form {
+    display: grid;
+    gap: var(--wn-space-s);
+  }
+
+  label {
+    display: grid;
+    gap: 0.375rem;
+    font-size: var(--wn-step--1);
+    letter-spacing: 0.02em;
+  }
+
+  input:not([type="checkbox"], [type="radio"], [type="submit"]),
+  select,
+  textarea {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.75rem 1rem;
+    font: inherit;
+    font-size: var(--wn-step-0);
+    color: inherit;
+    background: transparent;
+    border: 1px solid var(--field-border);
+    border-radius: var(--wn-radius);
+    transition: border-color var(--wn-duration) var(--wn-ease);
+
+    &:hover,
+    &:focus {
+      border-color: currentColor;
+    }
+  }
+
+  select {
+    appearance: none;
+    padding-right: 2.5rem;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231C1826' stroke-width='1.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 0.875rem center / 1.125rem no-repeat;
+  }
+
+  textarea {
+    min-height: 9rem;
+    resize: vertical;
+  }
+
+  .wpcf7-form-control-wrap {
+    display: block;
+  }
+
+  .wpcf7-acceptance {
+    .wpcf7-list-item {
+      margin: 0;
+    }
+
+    label {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      font-size: var(--wn-step--1);
+      letter-spacing: 0;
+    }
+
+    input {
+      flex: none;
+      width: 1.125rem;
+      height: 1.125rem;
+      margin-top: 0.15rem;
+      accent-color: var(--wn-basalt);
+    }
+  }
+
+  // Przycisk wysyłki = .button--solid.
+  input[type="submit"] {
+    justify-self: start;
+    min-height: 3rem;
+    padding: 0.75rem 2rem;
+    font: inherit;
+    font-size: 0.9375rem;
+    letter-spacing: 0.04em;
+    color: var(--button-fg, var(--wn-mist));
+    background: var(--button-bg, var(--wn-basalt));
+    border: 1px solid var(--button-bg, var(--wn-basalt));
+    border-radius: var(--wn-radius);
+    cursor: pointer;
+    transition:
+      background-color var(--wn-duration) var(--wn-ease),
+      color var(--wn-duration) var(--wn-ease);
+
+    &:hover {
+      color: var(--button-bg, var(--wn-basalt));
+      background: transparent;
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+  }
+
+  .wpcf7-spinner {
+    margin: 0 0 0 0.75rem;
+  }
+
+  .wpcf7-not-valid {
+    border-color: #a3242f;
+  }
+
+  .wpcf7-not-valid-tip {
+    margin-top: 0.375rem;
+    font-size: var(--wn-step--1);
+    color: #a3242f;
+  }
+
+  form .wpcf7-response-output {
+    margin: 0;
+    padding: 0.875rem 1rem;
+    border: 1px solid currentColor;
+    border-radius: var(--wn-radius);
+  }
+
+  form.sent .wpcf7-response-output {
+    border-color: #2f6b3a;
+  }
+
+  form.invalid .wpcf7-response-output,
+  form.failed .wpcf7-response-output,
+  form.spam .wpcf7-response-output {
+    border-color: #a3242f;
+  }
+}
+
+// Honeypot – poza ekranem (nie display:none, część botów to sprawdza).
+.form-hp {
+  position: absolute !important;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}

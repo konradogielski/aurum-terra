@@ -58,7 +58,7 @@ function wn_demo_page(): void {
 			<?php delete_transient( 'wn_demo_log' ); ?>
 		<?php endif; ?>
 
-		<p><?php esc_html_e( 'Dodaje 5 win z danymi z etykiet, strony (Strona główna, O winnicy, Zwiedzanie i degustacje, Aktualności, Kontakt, Polityka prywatności) z sekcjami, menu oraz ustawia stronę główną. Teksty, których nie ma na etykietach, są oznaczone jako „[do uzupełnienia]”.', 'winnica' ); ?></p>
+		<p><?php esc_html_e( 'Dodaje 5 win z danymi z etykiet, strony (Strona główna, Nasze wina, O winnicy, Zwiedzanie i degustacje, Aktualności, Kontakt, Polityka prywatności) z sekcjami, menu oraz ustawia stronę główną. Teksty, których nie ma na etykietach, są oznaczone jako „[do uzupełnienia]”.', 'winnica' ); ?></p>
 		<p><?php esc_html_e( 'Elementy, które już istnieją (ten sam adres), są pomijane – istniejące treści nie zostaną nadpisane.', 'winnica' ); ?></p>
 
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="display:inline-block;margin-right:1em">
@@ -159,7 +159,7 @@ function wn_demo_run(): array {
 
 	// --- Strony -------------------------------------------------------------------
 	$pages = array();
-	foreach ( array( 'strona-glowna', 'o-winnicy', 'zwiedzanie-i-degustacje', 'aktualnosci', 'kontakt' ) as $slug ) {
+	foreach ( array( 'strona-glowna', 'wina', 'o-winnicy', 'zwiedzanie-i-degustacje', 'aktualnosci', 'kontakt' ) as $slug ) {
 		$pages[ $slug ] = wn_demo_page_id( $slug, $created, $log );
 	}
 
@@ -171,7 +171,7 @@ function wn_demo_run(): array {
 	$pages['polityka-prywatnosci'] = $privacy;
 
 	$urls = array(
-		'wines'   => (string) get_post_type_archive_link( 'wino' ),
+		'wines'   => (string) get_permalink( $pages['wina'] ),
 		'about'   => (string) get_permalink( $pages['o-winnicy'] ),
 		'visit'   => (string) get_permalink( $pages['zwiedzanie-i-degustacje'] ),
 		'contact' => (string) get_permalink( $pages['kontakt'] ),
@@ -193,8 +193,8 @@ function wn_demo_run(): array {
 			)
 		);
 
+		update_post_meta( $id, '_wp_page_template', $page['template'] ?? ( isset( $page['sections'] ) ? 'templates/page-builder.php' : 'default' ) );
 		if ( isset( $page['sections'] ) ) {
-			update_post_meta( $id, '_wp_page_template', 'templates/page-builder.php' );
 			update_field( 'field_wn_sections', $page['sections'], $id );
 		}
 
@@ -212,7 +212,7 @@ function wn_demo_run(): array {
 	// --- Menu ---------------------------------------------------------------------
 	$main_items = array(
 		array( 'page', $pages['o-winnicy'] ),
-		array( 'custom', $urls['wines'], __( 'Nasze wina', 'winnica' ) ),
+		array( 'page', $pages['wina'] ),
 		array( 'page', $pages['zwiedzanie-i-degustacje'] ),
 		array( 'page', $pages['aktualnosci'] ),
 		array( 'page', $pages['kontakt'] ),
@@ -283,9 +283,8 @@ function wn_demo_run(): array {
 	if ( ! get_field( 'footer_text', 'option' ) ) {
 		update_field( 'field_wn_opt_footer_text', 'Rodzinna winnica u podnóża Gór Złotych.', 'option' );
 	}
-	if ( ! get_field( 'wines_intro', 'option' ) ) {
-		update_field( 'field_wn_opt_wines_intro', 'Każde nasze wino ma swój kolor – ten sam, co na etykiecie.', 'option' );
-	}
+	// --- Kontakt: formularz CF7 + szablon „Kontakt” ----------------------------------
+	$log = array_merge( $log, wn_demo_contact( $pages['kontakt'], $pages['polityka-prywatnosci'], $created ) );
 
 	update_option( WN_DEMO_OPTION, $created, false );
 	flush_rewrite_rules();
@@ -303,6 +302,7 @@ function wn_demo_run(): array {
 function wn_demo_page_id( string $slug, array &$created, array &$log ): int {
 	$titles = array(
 		'strona-glowna'           => __( 'Strona główna', 'winnica' ),
+		'wina'                    => __( 'Nasze wina', 'winnica' ),
 		'o-winnicy'               => __( 'O winnicy', 'winnica' ),
 		'zwiedzanie-i-degustacje' => __( 'Zwiedzanie i degustacje', 'winnica' ),
 		'aktualnosci'             => __( 'Aktualności', 'winnica' ),
@@ -376,6 +376,79 @@ function wn_demo_remove(): void {
 	delete_option( WN_DEMO_OPTION );
 	wp_safe_redirect( admin_url( 'tools.php?page=wn-demo&wn-demo=removed' ) );
 	exit;
+}
+
+/**
+ * Formularz kontaktowy CF7 i szablon „Kontakt” dla strony kontaktu.
+ * Działa też na stronie z wcześniejszego importu (szablon „Strona z sekcji”, bez formularza).
+ *
+ * @param int                 $page_id    ID strony Kontakt.
+ * @param int                 $privacy_id ID polityki prywatności.
+ * @param array<string,int[]> $created    Rejestr utworzonych elementów (przez referencję).
+ * @return array<int,string> Log.
+ */
+function wn_demo_contact( int $page_id, int $privacy_id, array &$created ): array {
+	if ( ! $page_id || ! class_exists( 'WPCF7_ContactForm' ) ) {
+		return array( __( 'Contact Form 7 nie jest aktywny – formularz kontaktowy pominięty.', 'winnica' ) );
+	}
+
+	if ( get_field( 'contact_form', $page_id ) ) {
+		return array();
+	}
+
+	$is_demo_page = in_array( $page_id, $created['posts'], true );
+	$template     = get_page_template_slug( $page_id );
+	if ( ! $is_demo_page && '' !== $template && 'templates/kontakt.php' !== $template ) {
+		return array( __( 'Strona „Kontakt” ma własny szablon – formularz pominięty.', 'winnica' ) );
+	}
+
+	$privacy = $privacy_id ? get_permalink( $privacy_id ) : '';
+	$form    = WPCF7_ContactForm::get_template(
+		array(
+			'title'  => 'Formularz kontaktowy – Aurum Terra',
+			'locale' => get_locale(),
+		)
+	);
+
+	$form->set_properties(
+		array(
+			'form' => implode(
+				"\n",
+				array(
+					'<p><label>Imię i nazwisko<br>[text* your-name autocomplete:name]</label></p>',
+					'<p><label>E-mail<br>[email* your-email autocomplete:email]</label></p>',
+					'<p><label>Telefon (opcjonalnie)<br>[tel your-phone autocomplete:tel]</label></p>',
+					'<p><label>Temat<br>[select your-subject "Zwiedzanie i degustacja" "Wizyta grupy" "Inne pytanie"]</label></p>',
+					'<p><label>Wiadomość<br>[textarea* your-message]</label></p>',
+					'<p>[acceptance your-consent] Zgadzam się na przetwarzanie moich danych w celu odpowiedzi na wiadomość.' . ( $privacy ? ' Więcej w <a href="' . esc_url( $privacy ) . '">polityce prywatności</a>.' : '' ) . ' [/acceptance]</p>',
+					'<p>[submit "Wyślij wiadomość"]</p>',
+				)
+			),
+			'mail' => array(
+				'active'             => true,
+				'subject'            => '[_site_title]: [your-subject]',
+				'sender'             => '[_site_title] <wordpress@[_site_domain]>',
+				'recipient'          => is_email( (string) get_field( 'email', 'option' ) ) ? (string) get_field( 'email', 'option' ) : '[_site_admin_email]',
+				'body'               => "Od: [your-name] <[your-email]>\nTelefon: [your-phone]\nTemat: [your-subject]\n\n[your-message]\n\n-- \nWiadomość z formularza na [_site_url]",
+				'additional_headers' => 'Reply-To: [your-email]',
+				'attachments'        => '',
+				'use_html'           => false,
+				'exclude_blank'      => true,
+			),
+		)
+	);
+	$form_id = $form->save();
+
+	if ( ! $form_id ) {
+		return array( __( 'Nie udało się utworzyć formularza kontaktowego.', 'winnica' ) );
+	}
+
+	$created['posts'][] = (int) $form_id;
+	update_post_meta( $page_id, '_wp_page_template', 'templates/kontakt.php' );
+	update_field( 'field_wn_contact_contact_form', (int) $form_id, $page_id );
+	update_field( 'field_wn_contact_form_heading', 'Napisz do nas', $page_id );
+
+	return array( __( 'Dodano formularz kontaktowy i szablon „Kontakt”.', 'winnica' ) );
 }
 
 /**
@@ -725,9 +798,15 @@ function wn_demo_pages( array $urls, array $wines ): array {
 				$visit_cta,
 			),
 		),
+		'wina'                    => array(
+			'template' => 'templates/nasze-wina.php',
+			'excerpt'  => 'Każde nasze wino ma swój kolor – ten sam, co na etykiecie.',
+			'sections' => array( $visit_cta ),
+		),
 		'kontakt'                 => array(
+			'template' => 'templates/kontakt.php',
 			'excerpt'  => 'Napisz, zadzwoń albo przyjedź do Złotego Stoku.',
-			'sections' => array( $map ),
+			'sections' => array( array_merge( $map, array( 'show_contact' => 0 ) ) ),
 		),
 		'aktualnosci'             => array(
 			'excerpt' => 'Co słychać w winnicy.',

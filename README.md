@@ -129,20 +129,38 @@ Nowy layout wymaga trzech rzeczy: layoutu w ACF, pliku `template-parts/sections/
 
 ## Wina, wydarzenia, aktualności
 
-- **CPT `wino`** (`/wina/`): pola w `acf-json/group_wn_wine.json`: para kolorów, słodkość, szczepy, rocznik, alkohol, pojemność, numer partii, opis, 3 hasła smakowe, „Idealne do” (ikona + tekst), temperatura podania, energia, alergeny, składniki.
+- **CPT `wino`** (`/wina/{nazwa}/`): pola w `acf-json/group_wn_wine.json`: para kolorów, słodkość, szczepy, rocznik, alkohol, pojemność, numer partii, opis, 3 hasła smakowe, „Idealne do” (ikona + tekst), temperatura podania, energia, alergeny, składniki.
   Typ (białe/czerwone/różowe/musujące) to taksonomia `kolor-wina`.
-- **Archiwum** `/wina/` ma filtr `?kolor=biale`. Bez JS filtruje serwer, z JS strona filtruje się bez przeładowania (`wine-filter.js`), a liczbę wyników ogłasza `aria-live`.
+- **Lista win** to zwykła strona z szablonem **„Nasze wina”** (`templates/nasze-wina.php`), więc tytuł, zajawkę i sekcje pod listą edytuje się w panelu. Linki do listy biorą adres z `wn_wines_url()`. Ma filtr `?kolor=biale`. Bez JS filtruje serwer, z JS strona filtruje się bez przeładowania (`wine-filter.js`), a liczbę wyników ogłasza `aria-live`.
 - **Strona wina** jest w kolorach pary. Sekcja `#skladniki` to cel kodu QR z etykiety: adres wina + `#skladniki`.
 - Pole „Powiązany produkt” jest przygotowane pod WooCommerce i ukryte, dopóki WooCommerce nie jest aktywny.
 - **CPT `wydarzenie`** (`/wydarzenia/`): na archiwum widać tylko nadchodzące wydarzenia, sortowane po dacie początku.
 - **Wpisy** w panelu nazywają się „Aktualności” (`home.php`, `single.php`).
+
+## Kontakt i formularz
+
+- Szablon **„Kontakt”** (`templates/kontakt.php`): formularz Contact Form 7 (pole „Formularz kontaktowy” na stronie), dane z „Ustawień winnicy”, a pod spodem sekcje (np. mapa).
+- Antyspam bez zewnętrznych usług (`inc/contact.php`): ukryte pole-pułapka i podpisany znacznik czasu. Wysyłka szybsza niż 4 s, starsza niż 7 dni albo bez poprawnego podpisu trafia do spamu.
+- Odbiorca maila to e-mail z „Ustawień winnicy” (albo e-mail administratora). Na serwerze warto skonfigurować wysyłkę SMTP.
+
+## SEO
+
+`inc/seo.php` dodaje meta description (zajawka → opis wina → „Opis witryny” z ustawień), Open Graph / Twitter (obrazek wyróżniający albo domyślny z ustawień) i JSON-LD: `Winery` na stronie głównej, kontakcie i winach oraz `Product` na winie, **bez ceny i oferty**.
+Gdy działa Yoast, Rank Math, SEOPress albo AIOSEO, motyw nic z tego nie wypisuje.
+
+## Bramka wieku 18+
+
+Włącza się w „Ustawieniach winnicy → Bramka wieku”. Okno jest w HTML każdej strony i ukryte, a JS pokazuje je, jeśli w `localStorage` nie ma potwierdzenia (działa więc z cache strony, bez cookies).
+Esc go nie zamyka, a focus zostaje w oknie. „Nie” przekierowuje pod adres z ustawień, a bez adresu pokazuje komunikat.
+`z-index` 9000 jest celowo niższy niż typowe banery cookies, a reszta strony nie dostaje `inert`, więc baner da się obsłużyć. Polityka prywatności jest dostępna bez bramki (filtr `wn_age_gate_enabled`).
 
 ## Treści demo
 
 **Narzędzia → Treści demo → „Dodaj treści demo”** (wymaga ACF PRO i włączonego motywu). Import dodaje:
 
 - 5 win z danymi przepisanymi z etykiet. Przy Frankovce jest `[do uzupełnienia]`, bo jej etykieta jest w przygotowaniu.
-- strony Strona główna, O winnicy, Zwiedzanie i degustacje, Kontakt i Aktualności, z szablonem „Strona z sekcji” i sekcjami. Teksty spoza etykiet mają oznaczenie `[do uzupełnienia]`.
+- strony Strona główna, Nasze wina, O winnicy, Zwiedzanie i degustacje, Kontakt i Aktualności, z szablonami i sekcjami.
+- formularz Contact Form 7 przypięty do strony Kontakt (gdy CF7 jest włączony). Teksty spoza etykiet mają oznaczenie `[do uzupełnienia]`.
 - stronę główną i stronę aktualności w ustawieniach czytania oraz trzy menu przypisane do lokalizacji.
 - domyślne wartości „Ustawień winnicy”, na przykład adres i producenta.
 
