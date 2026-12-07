@@ -147,3 +147,89 @@ function wn_icon( string $name, ?string $label = null, string $class = '' ): str
 		esc_url( get_theme_file_uri( 'images/icons.svg' ) . '#' . $name )
 	);
 }
+
+/**
+ * Nazwa winnicy z opcji (fallback: nazwa witryny).
+ */
+function wn_site_name(): string {
+	return (string) wn_option( 'site_name', get_bloginfo( 'name' ) );
+}
+
+/**
+ * Logo strony. Domyślnie oryginalne SVG z motywu (kolor z otoczenia).
+ * Jeśli w opcjach wgrano logo jasne/ciemne, wstawia oba obrazy – CSS pokazuje
+ * właściwy wariant zależnie od tła.
+ *
+ * @param string $variant Wariant SVG (gdy brak obrazów w opcjach).
+ * @param string $class   Klasa bazowa.
+ */
+function wn_site_logo( string $variant = 'poziome', string $class = 'site-logo' ): string {
+	$name  = wn_site_name();
+	$light = (int) wn_option( 'logo_light', 0 );
+	$dark  = (int) wn_option( 'logo_dark', 0 );
+
+	if ( ! $light && ! $dark ) {
+		return wn_logo( $variant, $name, $class );
+	}
+
+	$html = '';
+	foreach ( array( 'light' => $light ?: $dark, 'dark' => $dark ?: $light ) as $tone => $id ) {
+		$html .= wn_image(
+			$id,
+			'medium',
+			array(
+				'class' => $class . ' ' . $class . '--' . $tone,
+				'alt'   => $name, // Widoczny jest zawsze jeden wariant (drugi ma display:none).
+			),
+			true
+		);
+	}
+
+	return $html;
+}
+
+/**
+ * Link tel: z numeru w dowolnym formacie.
+ *
+ * @param string $phone Numer telefonu.
+ */
+function wn_phone_href( string $phone ): string {
+	return 'tel:' . preg_replace( '/[^\d+]/', '', $phone );
+}
+
+/**
+ * Link do e-maila zakodowany przeciw prostym botom.
+ *
+ * @param string $email Adres e-mail.
+ * @param string $class Klasa linku.
+ */
+function wn_email_link( string $email, string $class = '' ): string {
+	if ( ! is_email( $email ) ) {
+		return '';
+	}
+
+	return sprintf(
+		'<a%1$s href="%2$s">%3$s</a>',
+		$class ? ' class="' . esc_attr( $class ) . '"' : '',
+		esc_attr( 'mailto:' . antispambot( $email ) ),
+		esc_html( antispambot( $email ) )
+	);
+}
+
+/**
+ * Czy strona zaczyna się od sekcji hero (header przezroczysty nad zdjęciem).
+ * Logikę dla Flexible Content dodaje inc/acf.php w kroku 3 przez filtr.
+ */
+function wn_has_hero(): bool {
+	return (bool) apply_filters( 'wn_has_hero', false );
+}
+
+add_filter(
+	'body_class',
+	static function ( array $classes ): array {
+		if ( wn_has_hero() ) {
+			$classes[] = 'has-hero';
+		}
+		return $classes;
+	}
+);

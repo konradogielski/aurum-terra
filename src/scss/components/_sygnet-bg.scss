@@ -1,0 +1,26 @@
+// Duży, przycięty sygnet w tle sekcji (dekoracja, aria-hidden).
+.has-sygnet-bg {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.sygnet-bg {
+  position: absolute;
+  z-index: -1;
+  bottom: -18%;
+  width: clamp(18rem, 60vw, 44rem);
+  color: currentColor;
+  opacity: 0.05;
+  pointer-events: none;
+
+  &--end { right: -12%; }
+  &--start { left: -12%; }
+  &--center { left: 50%; transform: translateX(-50%); }
+
+  .logo {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}

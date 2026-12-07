@@ -88,3 +88,18 @@ Skala jest płynna: `--wn-step--1` … `--wn-step-5` (clamp, 360–1440 px).
 Pliki SVG pochodzą z oryginalnych materiałów marki (`aurum terra/logo`, wersje black). Dodano do nich tylko `fill="currentColor"`.
 Wstawia się je przez `wn_logo( 'poziome' | 'pionowe' | 'logotyp' | 'logotyp-deskryptor' | 'sygnet', $label )`.
 Nie odrysowuj znaku i nie składaj logo z fontu.
+
+## Konfiguracja w panelu
+
+1. Włącz **ACF PRO**. Darmowe ACF usuń, bo Pro je zastępuje.
+2. **Ustawienia winnicy** (menu boczne): adres, kontakt, godziny, social media, mapa, stopka, producent, bramka wieku.
+   Pola są w `acf-json/group_wn_settings.json`, więc nie trzeba ich importować. Edycję struktury pól w panelu ACF zapisuje z powrotem do tego pliku.
+3. **Wygląd → Menu**: przypisz menu do lokalizacji:
+   - *Menu główne*: O winnicy · Nasze wina · Zwiedzanie i degustacje · Aktualności · Kontakt
+   - *Menu w stopce*: nazwa menu jest nagłówkiem kolumny w stopce
+   - *Linki prawne (stopka)*: Polityka prywatności
+
+## Header i menu
+
+- Na stronach bez hero header jest `sticky` na mgle. Nad hero (`body.has-hero`, filtr `wn_has_hero`) jest przezroczysty z jasnym logo, a po przewinięciu przechodzi na bazalt.
+- Poniżej 992 px menu działa jako pełnoekranowy panel: przycisk z `aria-expanded` / `aria-controls`, Esc zamyka, a reszta strony dostaje `inert`. Bez JS menu wyświetla się w przepływie strony (`@media (scripting: none)`).

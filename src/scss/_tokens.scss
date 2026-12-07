@@ -26,6 +26,10 @@ $wine-pairs: (
 $font-headline: "Stack Sans Headline", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 $font-text: "Inter Tight", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
+// --- Breakpointy (zgodne z Bootstrapem) ------------------------------------
+$bp-md: 768px;
+$bp-lg: 992px; // menu desktop od tej szerokości
+
 // --- Kształt -----------------------------------------------------------------
 $radius: 2px;
 $radius-lg: 4px;
@@ -63,6 +67,7 @@ $radius-lg: 4px;
   --wn-step-5: clamp(2.75rem, 2rem + 3.33vw, 5rem);
 
   // Odstępy
+  --wn-gutter: 1.25rem; // = połowa $container-padding-x
   --wn-space-xs: 0.5rem;
   --wn-space-s: 1rem;
   --wn-space-m: clamp(1.5rem, 1.25rem + 1.1vw, 2.25rem);
@@ -77,6 +82,7 @@ $radius-lg: 4px;
 
   // Header
   --wn-header-h: 4.5rem;
+  --wn-header-h-compact: 3.75rem;
 
   // Warstwy. Bramka wieku celowo poniżej typowych banerów cookies (z-index ~99999),
   // żeby nie zasłaniała zgody na cookies.

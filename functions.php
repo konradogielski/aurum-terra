@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-foreach ( array( 'setup', 'helpers', 'enqueue', 'cleanup' ) as $wn_module ) {
+foreach ( array( 'setup', 'acf', 'helpers', 'enqueue', 'cleanup' ) as $wn_module ) {
 	require_once get_template_directory() . '/inc/' . $wn_module . '.php';
 }
 unset( $wn_module );

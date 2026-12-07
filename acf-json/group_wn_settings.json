@@ -1,0 +1,803 @@
+{
+    "key": "group_wn_settings",
+    "title": "Ustawienia winnicy",
+    "fields": [
+        {
+            "key": "field_wn_opt_tab_general",
+            "label": "Ogólne",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_wn_opt_site_name",
+            "label": "Nazwa",
+            "name": "site_name",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Puste = nazwa witryny z Ustawień → Ogólne.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "Aurum Terra",
+            "prepend": "",
+            "append": "",
+            "default_value": ""
+        },
+        {
+            "key": "field_wn_opt_region_band",
+            "label": "Pas regionu",
+            "name": "region_band",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Elementy oddziel znakiem „·”.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "default_value": "Sudety · Góry Złote · Złoty Stok"
+        },
+        {
+            "key": "field_wn_opt_logo_light",
+            "label": "Logo jasne (na ciemne tło)",
+            "name": "logo_light",
+            "aria-label": "",
+            "type": "image",
+            "instructions": "Opcjonalnie. Puste = oryginalne logo SVG z motywu (zalecane – samo dopasowuje kolor do tła).",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "id",
+            "library": "all",
+            "min_width": "",
+            "min_height": "",
+            "min_size": "",
+            "max_width": "",
+            "max_height": "",
+            "max_size": "",
+            "mime_types": "svg,png,webp",
+            "allow_in_bindings": 0,
+            "preview_size": "medium"
+        },
+        {
+            "key": "field_wn_opt_logo_dark",
+            "label": "Logo ciemne (na jasne tło)",
+            "name": "logo_dark",
+            "aria-label": "",
+            "type": "image",
+            "instructions": "Opcjonalnie. Puste = oryginalne logo SVG z motywu (zalecane – samo dopasowuje kolor do tła).",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "id",
+            "library": "all",
+            "min_width": "",
+            "min_height": "",
+            "min_size": "",
+            "max_width": "",
+            "max_height": "",
+            "max_size": "",
+            "mime_types": "svg,png,webp",
+            "allow_in_bindings": 0,
+            "preview_size": "medium"
+        },
+        {
+            "key": "field_wn_opt_sygnet",
+            "label": "Sygnet",
+            "name": "sygnet",
+            "aria-label": "",
+            "type": "image",
+            "instructions": "Opcjonalnie. Puste = oryginalne logo SVG z motywu (zalecane – samo dopasowuje kolor do tła).",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "id",
+            "library": "all",
+            "min_width": "",
+            "min_height": "",
+            "min_size": "",
+            "max_width": "",
+            "max_height": "",
+            "max_size": "",
+            "mime_types": "svg,png,webp",
+            "allow_in_bindings": 0,
+            "preview_size": "medium"
+        },
+        {
+            "key": "field_wn_opt_tab_contact",
+            "label": "Kontakt",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_wn_opt_address_street",
+            "label": "Ulica i numer",
+            "name": "address_street",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "default_value": "ul. Staszica 16/1"
+        },
+        {
+            "key": "field_wn_opt_address_postcode",
+            "label": "Kod pocztowy",
+            "name": "address_postcode",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "20",
+                "class": "",
+                "id": ""
+            },
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "default_value": "57-250"
+        },
+        {
+            "key": "field_wn_opt_address_city",
+            "label": "Miejscowość",
+            "name": "address_city",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "30",
+                "class": "",
+                "id": ""
+            },
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "default_value": "Złoty Stok"
+        },
+        {
+            "key": "field_wn_opt_phone",
+            "label": "Telefon",
+            "name": "phone",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "+48 …",
+            "prepend": "",
+            "append": "",
+            "default_value": ""
+        },
+        {
+            "key": "field_wn_opt_email",
+            "label": "E-mail",
+            "name": "email",
+            "aria-label": "",
+            "type": "email",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_wn_opt_tab_hours",
+            "label": "Godziny",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_wn_opt_opening_hours",
+            "label": "Godziny otwarcia / zwiedzania",
+            "name": "opening_hours",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "table",
+            "pagination": 0,
+            "min": 0,
+            "max": 0,
+            "collapsed": "",
+            "button_label": "Dodaj dni",
+            "rows_per_page": 20,
+            "sub_fields": [
+                {
+                    "key": "field_wn_opt_opening_hours_days",
+                    "label": "Dni",
+                    "name": "days",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "maxlength": "",
+                    "allow_in_bindings": 0,
+                    "placeholder": "Środa – Niedziela",
+                    "prepend": "",
+                    "append": "",
+                    "default_value": "",
+                    "parent_repeater": "field_wn_opt_opening_hours"
+                },
+                {
+                    "key": "field_wn_opt_opening_hours_hours",
+                    "label": "Godziny",
+                    "name": "hours",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "maxlength": "",
+                    "allow_in_bindings": 0,
+                    "placeholder": "11:00 – 19:00",
+                    "prepend": "",
+                    "append": "",
+                    "default_value": "",
+                    "parent_repeater": "field_wn_opt_opening_hours"
+                }
+            ]
+        },
+        {
+            "key": "field_wn_opt_hours_note",
+            "label": "Uwaga pod godzinami",
+            "name": "hours_note",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "Poza tymi godzinami – po wcześniejszym umówieniu.",
+            "prepend": "",
+            "append": "",
+            "default_value": ""
+        },
+        {
+            "key": "field_wn_opt_tab_social",
+            "label": "Social media",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_wn_opt_social",
+            "label": "Profile",
+            "name": "social",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "table",
+            "pagination": 0,
+            "min": 0,
+            "max": 0,
+            "collapsed": "",
+            "button_label": "Dodaj profil",
+            "rows_per_page": 20,
+            "sub_fields": [
+                {
+                    "key": "field_wn_opt_social_platform",
+                    "label": "Serwis",
+                    "name": "platform",
+                    "aria-label": "",
+                    "type": "select",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "choices": {
+                        "facebook": "Facebook",
+                        "instagram": "Instagram",
+                        "youtube": "YouTube"
+                    },
+                    "default_value": "facebook",
+                    "return_format": "value",
+                    "multiple": 0,
+                    "allow_null": 0,
+                    "allow_in_bindings": 0,
+                    "ui": 0,
+                    "ajax": 0,
+                    "placeholder": "",
+                    "create_options": 0,
+                    "save_options": 0,
+                    "parent_repeater": "field_wn_opt_social"
+                },
+                {
+                    "key": "field_wn_opt_social_url",
+                    "label": "Adres profilu",
+                    "name": "url",
+                    "aria-label": "",
+                    "type": "url",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "allow_in_bindings": 0,
+                    "placeholder": "https://",
+                    "parent_repeater": "field_wn_opt_social"
+                }
+            ]
+        },
+        {
+            "key": "field_wn_opt_tab_map",
+            "label": "Mapa",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_wn_opt_map_lat",
+            "label": "Szerokość geograficzna",
+            "name": "map_lat",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Format dziesiętny, kropka jako separator.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "50.44",
+            "prepend": "",
+            "append": "",
+            "default_value": ""
+        },
+        {
+            "key": "field_wn_opt_map_lng",
+            "label": "Długość geograficzna",
+            "name": "map_lng",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "16.87",
+            "prepend": "",
+            "append": "",
+            "default_value": ""
+        },
+        {
+            "key": "field_wn_opt_map_url",
+            "label": "Link do mapy (Google Maps)",
+            "name": "map_url",
+            "aria-label": "",
+            "type": "url",
+            "instructions": "Link „Wyznacz trasę” przy mapie.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "allow_in_bindings": 0,
+            "placeholder": "https://maps.google.com/…"
+        },
+        {
+            "key": "field_wn_opt_tab_footer",
+            "label": "Stopka",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_wn_opt_footer_text",
+            "label": "Tekst w stopce",
+            "name": "footer_text",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Krótko, kilka słów o winnicy pod logo.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "rows": 3,
+            "placeholder": "",
+            "new_lines": "",
+            "default_value": ""
+        },
+        {
+            "key": "field_wn_opt_footer_disclaimer",
+            "label": "Informacja o alkoholu",
+            "name": "footer_disclaimer",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Wyświetlana na dole każdej strony.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "rows": 3,
+            "placeholder": "[do uzupełnienia – treść po konsultacji prawnej]",
+            "new_lines": "",
+            "default_value": ""
+        },
+        {
+            "key": "field_wn_opt_tab_producer",
+            "label": "Producent",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_wn_opt_producer_name",
+            "label": "Nazwa producenta",
+            "name": "producer_name",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "default_value": "Central-Core Konrad Ogielski"
+        },
+        {
+            "key": "field_wn_opt_producer_address",
+            "label": "Adres producenta",
+            "name": "producer_address",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "rows": 2,
+            "placeholder": "",
+            "new_lines": "",
+            "default_value": "Winnica Aurum Terra, ul. Staszica 16/1, 57-250 Złoty Stok"
+        },
+        {
+            "key": "field_wn_opt_producer_tax_id",
+            "label": "NIP",
+            "name": "producer_tax_id",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "default_value": ""
+        },
+        {
+            "key": "field_wn_opt_tab_age_gate",
+            "label": "Bramka wieku",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_wn_opt_age_gate_enabled",
+            "label": "Włącz bramkę wieku 18+",
+            "name": "age_gate_enabled",
+            "aria-label": "",
+            "type": "true_false",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "",
+            "default_value": 1,
+            "allow_in_bindings": 0,
+            "ui": 1,
+            "ui_on_text": "",
+            "ui_off_text": ""
+        },
+        {
+            "key": "field_wn_opt_age_gate_title",
+            "label": "Pytanie",
+            "name": "age_gate_title",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "default_value": "Czy masz ukończone 18 lat?"
+        },
+        {
+            "key": "field_wn_opt_age_gate_text",
+            "label": "Tekst",
+            "name": "age_gate_text",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "rows": 2,
+            "placeholder": "",
+            "new_lines": "",
+            "default_value": "Na tej stronie piszemy o winie, dlatego jest przeznaczona dla osób pełnoletnich."
+        },
+        {
+            "key": "field_wn_opt_age_gate_redirect",
+            "label": "Adres po odpowiedzi „Nie”",
+            "name": "age_gate_redirect",
+            "aria-label": "",
+            "type": "url",
+            "instructions": "Puste = strona bez treści o alkoholu (np. wyszukiwarka).",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "allow_in_bindings": 0,
+            "placeholder": "https://"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "options_page",
+                "operator": "==",
+                "value": "ustawienia-winnicy"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "seamless",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "display_title": "",
+    "modified": 1796677728
+}

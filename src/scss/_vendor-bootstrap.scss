@@ -23,6 +23,8 @@ $border-radius-lg: t.$radius-lg;
 $enable-smooth-scroll: false;
 $enable-rfs: false;
 $enable-negative-margins: true;
+$grid-gutter-width: 2rem;
+$container-padding-x: 2.5rem; // = 1.25rem z każdej strony
 
 // --- Wymagane --------------------------------------------------------------
 @import "bootstrap/scss/functions";

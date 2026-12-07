@@ -1,0 +1,17 @@
+// Pas regionu: SUDETY · GÓRY ZŁOTE · ZŁOTY STOK
+.region-band {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  margin: 0;
+  font-size: var(--wn-step--1);
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  text-transform: uppercase;
+
+  &__item + &__item::before {
+    content: "·" / "";
+    margin-right: 0.75rem;
+  }
+}

@@ -1,7 +1,24 @@
-// Wersja bazowa – pełny header (przezroczysty nad hero, menu mobilne) w kroku 2.
+// =============================================================================
+// Header: sticky na mgle; nad hero (body.has-hero) przezroczysty z jasnym logo,
+// po przewinięciu zwarty na bazalcie. Treść nie potrzebuje margin-top –
+// na stronach bez hero header jest w przepływie (sticky).
+// =============================================================================
+@use "../tokens" as t;
+
 .site-header {
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: var(--wn-z-header);
+  background-color: var(--wn-mist);
+  color: var(--wn-basalt);
+  transition:
+    background-color var(--wn-duration) var(--wn-ease),
+    color var(--wn-duration) var(--wn-ease),
+    box-shadow var(--wn-duration) var(--wn-ease);
+
+  &.is-scrolled {
+    box-shadow: 0 1px 0 color-mix(in srgb, var(--wn-basalt) 12%, transparent);
+  }
 
   &__inner {
     display: flex;
@@ -9,28 +26,87 @@
     justify-content: space-between;
     gap: var(--wn-space-m);
     min-height: var(--wn-header-h);
+    transition: min-height var(--wn-duration) var(--wn-ease);
+  }
+
+  &.is-scrolled &__inner {
+    min-height: var(--wn-header-h-compact);
   }
 
   &__brand {
+    position: relative;
     display: inline-flex;
     color: inherit;
   }
 
   &__logo {
+    display: block;
     width: auto;
-    height: 2.5rem;
+    height: 2.25rem;
+    transition: height var(--wn-duration) var(--wn-ease);
+
+    @media (min-width: t.$bp-lg) {
+      height: 2.75rem;
+    }
+  }
+
+  &.is-scrolled &__logo {
+    height: 2rem;
+  }
+
+  // Logo z obrazów w opcjach: wariant zależny od tła.
+  &__logo--light {
+    display: none;
+  }
+
+  &.is-menu-open,
+  .has-hero & {
+    .site-header__logo--light { display: block; }
+    .site-header__logo--dark { display: none; }
+  }
+
+  // --- Nad hero ---------------------------------------------------------------
+  .has-hero & {
+    position: fixed;
+    inset: 0 0 auto;
+    background-color: transparent;
+    color: var(--wn-mist);
+
+    // Gradient tylko pod paskiem nagłówka – dla kontrastu na zdjęciu.
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 -2rem;
+      z-index: -2;
+      background: linear-gradient(to bottom, rgb(28 24 38 / 0.55), rgb(28 24 38 / 0));
+      pointer-events: none;
+      transition: opacity var(--wn-duration) var(--wn-ease);
+    }
+
+    &.is-scrolled {
+      background-color: var(--wn-basalt);
+      box-shadow: none;
+
+      &::before {
+        opacity: 0;
+      }
+    }
+  }
+
+  &.is-menu-open {
+    color: var(--wn-mist);
   }
 }
 
-.site-nav__list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--wn-space-m);
-  margin: 0;
-  padding: 0;
-  list-style: none;
+// Pasek admina WordPressa.
+.admin-bar .site-header {
+  top: 32px;
 
-  a {
-    text-decoration: none;
+  @media (max-width: 782px) {
+    top: 46px;
+  }
+
+  @media (max-width: 600px) {
+    top: 0;
   }
 }

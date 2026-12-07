@@ -1,0 +1,172 @@
+// =============================================================================
+// Menu główne. Mobile: pełnoekranowy panel (bazalt) otwierany przyciskiem
+// z aria-expanded. Desktop (≥ lg): menu w linii.
+// =============================================================================
+@use "../tokens" as t;
+
+.nav-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.25rem;
+  background: none;
+  border: 0;
+  color: inherit;
+  font-size: var(--wn-step--1);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+
+  &__icon {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  // Podwójna klasa: wygrywa z .icon (components/_icon.scss).
+  & &__icon--close,
+  &[aria-expanded="true"] &__icon--open {
+    display: none;
+  }
+
+  &[aria-expanded="true"] &__icon--close {
+    display: inline-block;
+  }
+
+  @media (min-width: t.$bp-lg), (scripting: none) {
+    display: none;
+  }
+}
+
+.site-nav {
+  &__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    a {
+      text-decoration: none;
+    }
+  }
+
+  // Bez JS menu jest zawsze widoczne w przepływie strony.
+  @media (scripting: none) and (max-width: #{t.$bp-lg - 0.02px}) {
+    width: 100%;
+
+    &__list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.5rem;
+    }
+
+    &__extra,
+    .sygnet-bg {
+      display: none;
+    }
+  }
+
+  // --- Mobile: panel ----------------------------------------------------------
+  @media (scripting: enabled) and (max-width: #{t.$bp-lg - 0.02px}) {
+    position: fixed;
+    inset: 0;
+    z-index: -1; // pod logo i przyciskiem, nad tłem headera
+    display: flex;
+    flex-direction: column;
+    gap: var(--wn-space-l);
+    padding: calc(var(--wn-header-h) + var(--wn-space-m)) var(--wn-gutter) var(--wn-space-l);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    isolation: isolate;
+    background-color: var(--wn-basalt);
+    color: var(--wn-mist);
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      opacity var(--wn-duration) var(--wn-ease),
+      visibility 0s linear var(--wn-duration);
+
+    &.is-open {
+      visibility: visible;
+      opacity: 1;
+      transition: opacity var(--wn-duration) var(--wn-ease);
+    }
+
+    &__list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      font-family: var(--wn-font-headline);
+      font-size: var(--wn-step-3);
+      font-weight: 300;
+      line-height: 1.2;
+
+      a {
+        display: inline-block;
+        padding-block: 0.25rem;
+      }
+
+      .current-menu-item > a,
+      a[aria-current="page"] {
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.2em;
+      }
+    }
+
+    &__extra {
+      display: flex;
+      flex-direction: column;
+      gap: var(--wn-space-m);
+      margin-top: auto;
+    }
+
+    .sygnet-bg {
+      opacity: 0.06;
+    }
+  }
+
+  // --- Desktop ----------------------------------------------------------------
+  @media (min-width: t.$bp-lg) {
+    &__list {
+      display: flex;
+      align-items: center;
+      gap: clamp(1.25rem, 2.5vw, 2.5rem);
+      font-size: 0.9375rem;
+      letter-spacing: 0.02em;
+
+      a {
+        position: relative;
+        display: inline-block;
+        padding-block: 0.5rem;
+
+        &::after {
+          content: "";
+          position: absolute;
+          inset: auto 0 0.25rem;
+          height: 1px;
+          background: currentColor;
+          transform: scaleX(0);
+          transform-origin: left;
+          transition: transform var(--wn-duration) var(--wn-ease);
+        }
+
+        &:hover::after,
+        &[aria-current="page"]::after {
+          transform: scaleX(1);
+        }
+      }
+    }
+
+    &__extra,
+    .sygnet-bg {
+      display: none;
+    }
+  }
+}
+
+// Blokada przewijania strony pod otwartym menu.
+.is-nav-open,
+.is-nav-open body {
+  overflow: hidden;
+}
